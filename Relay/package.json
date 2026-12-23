@@ -1,1 +1,1 @@
-{"name":"yug-relay","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"start":"node server.js"}}
+{"name":"yug-relay","private":true,"type":"module","engines":{"node":">=20"},"dependencies":{"mongodb":"^6.10.0"},"scripts":{"start":"node server.js"}}

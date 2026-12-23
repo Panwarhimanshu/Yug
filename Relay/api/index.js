@@ -12,14 +12,45 @@ const FILES = { 'app.webmanifest': 'application/manifest+json', 'sw.js': 'text/j
 const file = name => readFileSync(join(process.cwd(), 'app', name));
 const wait = ms => new Promise(done => setTimeout(done, ms));
 
-// ---- Storage: free Upstash Redis, or memory when one server runs it all ----
+// ---- Storage: MongoDB Atlas, Upstash Redis, or memory when one server runs it all ----
 async function redis(...commands) {
   const r = await fetch(url + '/pipeline', { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(commands) });
   if (!r.ok) throw Error('Database ' + r.status);
   return (await r.json()).map(x => { if (x.error) throw Error(x.error); return x.result; });
 }
 const memory = { queue: [], replies: new Map() };
-const store = url ? {
+const later = () => new Date(Date.now() + 90000);
+
+// MongoDB Atlas (MONGODB_URI): jobs and replies expire after 90 seconds, like the Redis keys.
+let mongo;
+function collections() {
+  return mongo ??= (async () => {
+    const { MongoClient } = await import('mongodb');
+    const db = (await new MongoClient(env.MONGODB_URI.trim(), { maxPoolSize: 5, serverSelectionTimeoutMS: 8000 }).connect()).db(env.MONGODB_DB || 'yug');
+    const jobs = db.collection('jobs'), replies = db.collection('replies');
+    await Promise.all([jobs, replies].map(c => c.createIndex({ expires: 1 }, { expireAfterSeconds: 0 })));
+    return { jobs, replies };
+  })().catch(e => { mongo = undefined; throw Error('Database ' + e.message); });
+}
+const live = () => ({ expires: { $gt: new Date() } });
+
+const store = env.MONGODB_URI ? {
+  async push(job) {
+    const { jobs } = await collections();
+    if (await jobs.countDocuments(live()) >= 30) return false;
+    await jobs.insertOne({ _id: job.id, job, at: new Date(), expires: later() }); return true;
+  },
+  async pull() {
+    const { jobs } = await collections(), out = [];
+    for (let i = 0; i < 10; i++) {
+      const d = await jobs.findOneAndDelete(live(), { sort: { at: 1 } });
+      if (!d) break; out.push(d.job);
+    }
+    return out;
+  },
+  async reply(r) { const { replies } = await collections(); await replies.replaceOne({ _id: String(r.id) }, { r, expires: later() }, { upsert: true }); },
+  async take(id) { const { replies } = await collections(); const d = await replies.findOneAndDelete({ _id: id, ...live() }); return d?.r; }
+} : url ? {
   async push(job) { const [size] = await redis(['LLEN', 'yug:q']); if (size >= 30) return false; await redis(['RPUSH', 'yug:q', JSON.stringify(job)], ['EXPIRE', 'yug:q', 90]); return true; },
   async pull() { const [jobs] = await redis(['LPOP', 'yug:q', 10]); return (jobs || []).map(j => JSON.parse(j)); },
   async reply(r) { await redis(['SET', 'yug:r:' + r.id, JSON.stringify(r), 'EX', 90]); },
