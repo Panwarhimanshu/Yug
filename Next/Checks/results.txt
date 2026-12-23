@@ -1,0 +1,169 @@
+PASS Open Calculator
+PASS Open Downloads
+PASS Open Chrome
+PASS Check PC status
+PASS Find file invoice
+PASS Create folder Projects
+PASS Take a note buy coffee
+PASS Search the web for jazz
+PASS Open wikipedia.org
+PASS Lock my PC
+PASS dictation
+PASS no appended command
+PASS literal notes
+PASS URL encoding
+PASS spoken yes
+PASS spoken no
+PASS other speech is not an answer
+PASS spoken question
+PASS spoken search
+PASS PowerShell keeps Hello
+PASS reject cmd.exe /c dir
+PASS reject run powershell
+PASS reject lock my pc
+PASS reject Approve
+PASS reject open file:///foo.com
+PASS reject open https://test.com@evil.com
+PASS reject open http://a.com
+PASS reject open javascript:alert(1)
+PASS reject open ms-settings:
+PASS reject powershell: whoami
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS Word needs lookup
+PASS registered exe
+PASS no path traversal in registry
+PASS AI cannot start a registry lookup
+PASS literal command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS review alone
+PASS failed owner verification
+PASS cancel
+PASS double click
+PASS lock or re-review during verification
+PASS one approved action
+PASS no replay
+PASS verification errors fail closed
+PASS AI decline sends nothing
+PASS mock AI needs fresh approval
+PASS second approval
+PASS failed work cannot be replayed
+PASS phone listens only on local proxy
+PASS reject other Tailscale users
+PASS require exact HTTPS origin
+PASS paired browser required
+PASS reject a shell plan on phone
+PASS phone prepares a passkey review
+PASS phone cancels
+PASS no work after cancelling phone review
+PASS no work without passkey approval
+PASS no pairing unless the PC invites a device
+PASS a new browser is asked for a code
+PASS Android pairs with a code that works once
+PASS a used code cannot pair another device
+PASS Mac pairs with a typed code beside the phone
+PASS both devices approve their own requests
+PASS one device cannot approve another's request
+PASS five wrong codes end the invitation
+PASS paired devices are remembered and no code is open
+PASS notification encryption matches the RFC 8291 example
+PASS refuse notification address http://web.push.apple.com/x
+PASS refuse notification address https://localhost/x
+PASS refuse notification address https://web.push.apple.com.evil.test/x
+PASS refuse notification address https://fcm.googleapis.com:444/x
+PASS refuse notification address https://192.168.1.1/x
+PASS iPhone turns notifications on
+PASS notification is signed and unreadable to the push service
+PASS an alert notifies the phone and shows in the app
+PASS a reply is prepared but not sent
+PASS result and next approval survive closing the app
+PASS another device can't see or use that approval
+PASS sending is only possible after a reviewed draft
+PASS the email is sent after its own passkey approval
+PASS an approved email can't be sent twice
+PASS an allowed question is answered at once
+PASS a failure is reported on the phone
+PASS several steps with one approval on the phone
+PASS the phone is asked for a missing time
+PASS a removed app stops getting notifications
+PASS app files need the owner's Tailscale account too
+PASS app file app.webmanifest
+PASS app file sw.js
+PASS app file icon-180.png
+PASS app file icon-512.png
+PASS call request: call Amit
+PASS call request: Yug, call Amit Shah
+PASS call request: phone omit
+PASS call request: please call amit from my phone
+PASS call request: Amit ko call karo
+PASS call request: अमित को कॉल करो
+PASS exact name first, or a number
+PASS an unknown person is never guessed
+PASS save and delete a contact
+PASS reminders and ordinary sentences are not calls
+PASS the link serves the phone app
+PASS link file sw.js
+PASS link file app.webmanifest
+PASS link file icon-192.png
+PASS the link has the current Mobile.html
+PASS the link has the current sw.js
+PASS the link has the current icon-180.png
+PASS the link has the current icon-192.png
+PASS the link has the current icon-512.png
+PASS nothing else is served
+PASS only this PC can use pc/pull
+PASS only this PC can use pc/reply
+PASS a wrong key is reported
+PASS an unpaired phone is asked for a code through the link
+PASS a phone pairs through the link
+PASS a passkey approval works through the link
+PASS an unpaired browser on the link can do nothing
+PASS call Amit gives the phone the number to confirm
+PASS only a paired phone gets a Siri key
+PASS Siri key and address
+PASS Siri runs safe requests at once
+PASS Siri waits for approval: Open Calculator
+PASS Siri waits for approval: what do you remember
+PASS Siri waits for approval: forget everything
+PASS Siri waits for approval: lock my pc
+PASS Siri waits for approval: check pc status and then lock my pc
+PASS the request waits in the app
+PASS the passkey approves what Siri asked for
+PASS a wrong Siri key does nothing
+PASS a new Siri key replaces the old one
+PASS remember: Remember that Rahul is the vendor lead
+PASS remember: Yug, remember my manager is Priya Shah.
+PASS remember: don't forget the Falcon deadline is 15 January
+PASS remember: याद रखो कि राहुल वेंडर है
+PASS remember: राहुल वेंडर है याद रखना
+PASS remember: યાદ રાખજે કે નિશા ડિઝાઇનર છે
+PASS remember: yaad rakhna ki Rahul vendor hai
+PASS “remember to” is a reminder and needs a time
+PASS secrets are refused
+PASS secrets are refused
+PASS secrets are refused
+PASS the same fact is kept once
+PASS recall by name or project
+PASS show everything
+PASS questions use memory, also across scripts
+PASS other questions don't
+PASS only fitting memories go to the AI
+PASS forgetting names exactly what goes and asks first
+PASS forget everything, unknown names and “forget it”
+PASS call my manager uses memory
+PASS AI can't change memory
+Unhandled exception. System.Exception: a new email uses the remembered address
+   at Program.<>c__DisplayClass0_0.<<Main>$>g__Assert|0(Boolean result, String name) in C:\Users\Kanan\OneDrive\Desktop\Himanshu Pro\Yug\Next\Checks\Program.cs:line 8
+   at DayChecks.Run(Planner planner, Action`2 Assert)
+   at Program.<Main>$(String[] args) in C:\Users\Kanan\OneDrive\Desktop\Himanshu Pro\Yug\Next\Checks\Program.cs:line 222
+   at Program.<Main>(String[] args)

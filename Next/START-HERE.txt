@@ -1,0 +1,49 @@
+Yug 1.2 developer files
+
+To see the interactive desktop mockup, open Yug-Windows-Preview.html in
+your browser. This independent demo uses sample actions. Changes to the
+demo do not change the Windows app.
+
+To work on the Windows 11 x64 app, install Visual Studio 2026 with the
+.NET desktop development workload and the .NET 10 SDK. Open Yug.sln and
+let NuGet restore the packages. Build Solution compiles all four projects.
+
+Where to edit
+  App/MainWindow.xaml       Windows layout and styles
+  App/MainWindow.xaml.cs    Desktop controls and approval flow
+  App/Shortcuts.cs          Shortcut list
+  Core/Plans.cs             Request matching and actions
+  Core/Assistant.cs         OpenAI client
+  App/Actions.cs            Windows actions
+  App/VoiceMode.cs          Wake word, spoken questions, voice setup, tray
+  App/Voice.cs              Microphone, speech recognition and speech output
+  App/SpeakerId.cs          Picovoice Eagle voice ID (App/Eagle holds its files)
+  Core/Talk.cs              Wake phrases, yes/no words, localized lines
+  Core/Lang.cs              Language detection and switching
+  Core/Phrases.cs           Hindi, Gujarati and Hinglish commands
+  Core/Intent.cs            Routes a request to PC, mail, meeting or chat
+  Core/Mail.cs              Mailbox interface, demo inbox, overview, send step
+  Core/Gmail.cs             Google OAuth (PKCE) and Gmail REST
+  Core/Meeting.cs           Minutes, action items, transcript verification
+  Core/Brain.cs             OpenAI chat, drafts, minutes, speech providers
+  App/AssistantMode.cs      Conversation, status pill, routing
+  App/MailMode.cs           Email tab
+  App/MeetingMode.cs        Meetings tab and recording
+  App/SettingsMode.cs       Settings tab
+  App/Prefs.cs              Preferences and environment configuration
+  config.example.env        Configuration variables (no real values)
+  Phone/Mobile.html         Phone and browser page, including CSS and JavaScript
+  Phone/Portal.cs           Pairing and passkey approvals
+  Checks/Program.cs         Automated checks
+
+From this folder in a terminal
+  dotnet build Yug.sln -c Release
+  dotnet run --project Checks -c Release
+  dotnet publish App -c Release -o publish
+
+Use the published single-file publish/Yug.exe for installation. The regular
+debug build needs companion files, and the installer copies only the EXE.
+If you already have Yug installed, approving an update replaces that copy.
+Keep API keys out of the source files. Add a key in the app if needed.
+
+See README.md for the Windows test checklist and Guide.txt for setup.

@@ -1,0 +1,4 @@
+Yug for Windows 11 x64
+Bundled Microsoft .NET runtime and Windows Desktop 10.0.16, System.Speech 10.0.0 (MIT).
+Windows SDK .NET projections 10.0.22621.57. See https://aka.ms/WinSDKLicenseURL
+For phone support, ASP.NET Core 10.0.16 (MIT), Fido2 and Fido2.Models 4.3.3 (MIT, https://github.com/passwordless-lib/fido2-net-lib), QRCoder 1.8.0, NSec.Cryptography 25.4.0, libsodium 1.0.20.1. Microsoft.IdentityModel and System.Formats.Cbor are used under the MIT license.

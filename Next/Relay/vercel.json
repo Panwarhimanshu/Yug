@@ -1,0 +1,4 @@
+{
+  "functions": { "api/index.js": { "maxDuration": 60, "includeFiles": "app/**" } },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index?p=$1" }]
+}

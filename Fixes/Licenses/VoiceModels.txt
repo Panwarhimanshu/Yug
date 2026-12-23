@@ -1,0 +1,21 @@
+Yug's offline voice uses these free models, from https://github.com/k2-fsa/sherpa-onnx/releases
+
+speech/: Omnilingual ASR 300M CTC v2 int8 (changed by Yug: limited to English, Hindi and Gujarati with Tools/limit-languages.py)
+
+Copyright 2025 (c) Meta Platforms, Inc. and affiliates.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+speaker.onnx: 3D-Speaker CAM++ zh_en common advanced, https://github.com/modelscope/3D-Speaker (Apache 2.0)
+voice.onnx: Mycroft Mimic 3 gu_IN cmu-indic_low, https://github.com/MycroftAI/mimic3-voices
+Engine: sherpa-onnx (Apache 2.0) with ONNX Runtime (MIT)

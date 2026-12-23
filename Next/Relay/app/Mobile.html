@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08141c">
+<title>Yug</title>
+<link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png"><meta name="apple-mobile-web-app-title" content="Yug">
+<style nonce="YUG_NONCE">
+:root{color-scheme:dark;--paper:#08141c;--ink:#eef6f9;--gray:#a9bfca;--blue:#7fe3f5;--line:#2a4756;--raised:#0e1f2a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:auto;padding:calc(26px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+button,textarea,pre{font:inherit;letter-spacing:inherit;color:inherit;border:0;margin:0;appearance:none;-webkit-appearance:none}
+button{cursor:pointer;background:transparent;color:var(--blue);padding:0;min-height:44px;touch-action:manipulation}
+button:active{opacity:.55}button:focus-visible{outline:3px solid #eef6f9;outline-offset:1px}
+button:disabled{opacity:.53;cursor:default}a.primary{display:grid;place-items:center;text-decoration:none}button.primary,a.primary{background:var(--blue);color:#041c24;font-weight:600;min-height:50px;width:100%;border-radius:14px}
+svg{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+header,.row,.list button,.list button span,.heading,.status,.foot,.info{display:flex;align-items:center}
+header{justify-content:space-between;margin:3px 2px 24px}
+.brand{font-size:36px;font-weight:740;line-height:1.1;letter-spacing:-1.5px}
+.info{justify-content:center;width:44px;margin-right:-9px}.info svg{width:25px;height:25px}
+.status{color:var(--gray);font-size:14px;letter-spacing:-.01em;margin:5px 0 0 1px;gap:7px}
+.status:before{content:"";height:8px;width:8px;border-radius:50%;background:#a4a4ae}
+.status.online:before{background:#31b85a}
+h1,h2,p{margin:0}h1{font-size:28px;line-height:1.18;letter-spacing:-.035em}
+h2{font-size:21px;letter-spacing:-.035em}
+p{color:var(--gray);line-height:1.42;margin:9px 0 20px;font-size:16px}
+.editor,.list,pre{background:var(--raised);border-radius:17px;overflow:hidden}
+.editor{position:relative;padding:15px 16px 16px}
+textarea{display:block;resize:none;width:100%;padding:2px 24px 2px 1px;outline:none;font-size:20px;line-height:1.36;min-height:116px;max-height:34vh;background:none;caret-color:var(--blue)}
+textarea::placeholder{color:#8fa6b2}
+#clear{position:absolute;right:4px;top:5px;width:42px;display:grid;place-items:center;color:#7d97a4}
+#clear svg{width:19px;height:19px}
+.editor button.primary{min-height:46px;border-radius:12px}
+.heading{justify-content:space-between;margin:22px 1px 5px}
+.heading button{font-size:16px;min-width:62px;text-align:right}
+.list button{width:100%;text-align:left;padding-left:16px;gap:13px;color:var(--ink);min-height:57px}
+.list button:active{opacity:1;background:#18384a}
+.list button span{flex:1;align-self:stretch;justify-content:space-between;padding-right:15px;gap:10px}
+.list button+button span{box-shadow:inset 0 .5px 0 #234050}
+.list button span svg{width:18px;height:18px;color:#7d97a4}
+.tile{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;color:#fff;flex:none}
+.tile svg{width:21px;height:21px}
+.blue{background:#1384f9}.teal{background:#0ba88e}.orange{background:#ff921c}.purple{background:#8264e7}.gold{background:#e9aa13}.slate{background:#636e81}
+.foot{font-size:14px;justify-content:center;gap:7px;letter-spacing:-.01em;color:var(--gray);margin:22px 4px 0}
+.foot svg{width:18px;height:18px}
+pre{overflow:auto;max-height:48vh;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;line-height:1.48;margin:18px 0 20px}
+.row{gap:12px}.row button:not(.primary){font-weight:500;min-height:50px;min-width:32%;border-radius:14px;background:var(--raised)}
+#again:has(+[hidden]+[hidden]){flex:1;background:var(--blue);color:#041c24;font-weight:600}
+.card{background:var(--raised);border-radius:17px;padding:16px;margin-bottom:16px}.card p{margin:4px 0 14px;font-size:15px}.card .row button:not(.primary){background:var(--paper)}
+ol{margin:0 0 18px;padding-left:24px;line-height:1.5}li{margin-bottom:10px}#installCode{letter-spacing:2px;white-space:nowrap}
+.alert{display:flex;align-items:flex-start;gap:6px;padding:13px 6px 13px 16px}.alert+.alert{box-shadow:inset 0 .5px 0 #234050}
+.alert div{flex:1;min-width:0;overflow-wrap:anywhere}.alert p{margin:2px 0 0;font-size:15px}.alert small{color:var(--gray);font-size:13px}
+.alert button{width:auto!important;padding:0 10px!important;min-height:44px!important;color:var(--blue)!important}
+#code{width:100%;font:inherit;font-size:24px;letter-spacing:3px;text-align:center;text-transform:uppercase;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 14px;background:var(--raised);color:inherit}
+#error{color:#ff9c94;margin:10px 1px 15px;font-size:15px}
+[hidden],:empty:is(#error,#subtitle){display:none!important}
+dialog{border:none;padding:0;border-radius:24px 24px 0 0;color:var(--ink);width:min(100%,540px);max-width:100%;max-height:90dvh;margin:auto auto 0;background:var(--paper)}
+dialog::backdrop{background:#02080ca8}
+dialog article{padding:0 23px calc(14px + env(safe-area-inset-bottom))}
+dialog .heading{margin:10px 0 20px}dialog b{font-size:17px}dialog p{font-size:16px;margin:4px 0 20px}
+@media(max-width:360px){main{padding:20px 15px}textarea{font-size:18px}.foot{font-size:13px}}
+@media(max-height:720px){header{margin-bottom:16px}main{padding-top:16px}.heading{margin-top:12px}textarea{min-height:86px}.list button{min-height:52px}}
+</style></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" hidden><defs>
+<symbol id="pc" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11c0 4.5-4.3 8-9.5 8-1.1 0-2.2-.1-3.2-.4L4 21l1.2-4.5A7.4 7.4 0 0 1 2.5 11c0-4.5 4.3-8 9.5-8s9.5 3.5 9.5 8Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M19 18 6 5m0 11V5h11"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l3.6-9L14 21l3.3-9H23"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M9 11h1m4 0h1m-6 4h1m4 0h1m-6 3.5h1m4 0h1"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2h13a2 2 0 0 0 2-2v-7M8 16l4-1L22 5l-3-3L9 12zM16 5l3 3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5.5 5.5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm0 4h20"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="face" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3m5-8v2m8-2v2m-4-2v4l-1 1m-3 2q4 4 8 0"/></symbol>
+</defs></svg>
+<main>
+<header><div><div class="brand">Yug</div><div class="status" id="status">Connecting…</div></div>
+<button class="info" id="info" aria-label="Connection and help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10.7 11.2h1.5V17m-1.7 0H14"/><circle fill="currentColor" stroke="none" cx="12" cy="7.6" r="1.25"/></svg></button></header>
+<h1 id="title">Connecting to your PC…</h1><p id="subtitle">Keep your PC awake with Yug running.</p>
+<p role="alert" id="error"></p>
+<section id="enter" hidden><input id="code" aria-label="Pairing code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button class="primary" id="next">Continue</button></section>
+<section id="install" hidden><ol><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Open <b>Yug</b> from your Home Screen.</li><li>Type this code there: <b id="installCode"></b></li></ol><button id="inBrowser">Use in Safari instead, without notifications</button></section>
+<section id="setup" hidden><button class="primary" id="pair">Pair this device</button></section>
+<section id="compose" hidden>
+<div class="card" id="waiting" hidden><b id="waitingTitle"></b><p>Yug prepared this and needs your approval.</p><div class="row"><button id="later">Dismiss</button><button class="primary" id="openWaiting">Review</button></div></div>
+<div class="card" id="notify" hidden><b>Turn on notifications</b><p id="notifyText">Get reminders, email that needs you and approvals on this device.</p><button class="primary" id="allow">Turn on</button></div>
+<div class="editor">
+<textarea id="request" rows="3" aria-label="Request" maxlength="6000" placeholder="What should Yug do?"></textarea>
+<button id="clear" aria-label="Clear request" hidden><svg viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="12" cy="12" r="11"/><path stroke="white" d="m8.5 8.5 7 7m0-7-7 7"/></svg></button>
+<button class="primary" id="review">Send to Yug</button>
+</div>
+<section id="inbox" hidden><div class="heading"><h2>Alerts</h2></div><div class="list" id="alerts"></div></section>
+<div class="heading"><h2 id="listTitle">Shortcuts</h2><button aria-expanded="false" aria-controls="examples" id="more">Show all</button></div>
+<div class="list" id="examples"></div>
+<div class="foot"><svg><use href="#face"/></svg><span id="foot">Approve each request with your passkey</span></div>
+</section>
+<section id="confirm" hidden>
+<pre id="details"></pre><div class="row"><button id="cancel">Cancel</button><button class="primary" id="approve">Approve once</button></div>
+</section>
+<section id="result" hidden><pre id="output"></pre><div class="row"><button id="again">New request</button><a class="primary" id="dial" hidden>Call</a><button class="primary" id="nextStep" hidden></button></div></section>
+<dialog id="help" aria-labelledby="helpTitle"><article>
+<div class="heading"><h2 id="helpTitle">Using Yug</h2><button id="done">Done</button></div>
+<b>Keep your PC connected</b><p>Leave Yug running with phone access on. You can lock the PC, but it needs to stay awake and online. If you use Tailscale, keep it connected on both devices.</p>
+<b>Calls</b><p>Save people first, for example “Save contact Amit 98765 43210”. Then “Call Amit” opens your phone’s call screen and you confirm there.</p>
+<b>Your own app</b><p>Add Yug to your Home Screen or install it from the browser menu. On iPhone, notifications work only from the Home Screen app. They come through Apple or Google, encrypted so only this device can read them.</p>
+<b>Speak a request</b><p>Tap the text field, then the microphone on your phone keyboard. English, Hindi and Gujarati all work if your keyboard supports them. On a Mac or PC, use its own dictation. Check the words before tapping Send.</p>
+<b>Approve</b><p>Your passkey approves exactly what is on the screen, once. A job with several steps is one approval. If you allowed OpenAI in Yug’s Settings on the PC, questions go to OpenAI without an approval and API charges may apply.</p>
+<div id="siriBox" hidden><b>Use Siri</b><p>Say “Hey Siri, Yug” and then your request, without opening the app. <button id="siriStart">Set up Siri</button></p></div>
+<b>Disconnect</b><p>To disconnect, open Phone &amp; devices in Yug on your PC.</p>
+</article></dialog>
+<dialog id="siri" aria-labelledby="siriTitle"><article>
+<div class="heading"><h2 id="siriTitle">Hey Siri, Yug</h2><button id="siriDone">Done</button></div>
+<p>Build this once in Apple’s free Shortcuts app. It takes about three minutes.</p>
+<ol>
+<li>Open <b>Shortcuts</b>, tap <b>+</b> and name the shortcut <b>Yug</b>.</li>
+<li>Add the action <b>Dictate Text</b>. Pick your language in its options.</li>
+<li>Add <b>Get Contents of URL</b>. Paste the address as the URL. <button id="copyAddress">Copy address</button></li>
+<li>Open that action’s options. Set Method to <b>POST</b> and Request Body to <b>JSON</b>.</li>
+<li>Add a Text field named <b>token</b> and paste the key. <button id="copyKey">Copy key</button></li>
+<li>Add a Text field named <b>text</b> and choose <b>Dictated Text</b> as its value.</li>
+<li>Add <b>Get Dictionary Value</b> and type <b>say</b> as the key.</li>
+<li>Add <b>Speak Text</b>.</li>
+<li>In the shortcut’s details, open Privacy and turn off <b>Allow Running When Locked</b>.</li>
+</ol>
+<b>What it can do</b><p>Reminders, focus mode and PC status run straight away. Anything else sends you a notification to approve in Yug with your passkey. Keep the key private. Setting up Siri again replaces it.</p>
+<p role="status" id="siriNote"></p>
+</article></dialog>
+</main>
+<script nonce="YUG_NONCE">
+'use strict';
+const $=id=>document.getElementById(id);
+let token=location.hash.slice(1);
+history.replaceState(null,'','/');
+let options=null;
+const ios=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const unpack=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pack=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function decode(o){
+ o.challenge=unpack(o.challenge);
+ if(o.user)o.user.id=unpack(o.user.id);
+ for(const entry of [...o.allowCredentials||[],...o.excludeCredentials||[]])entry.id=unpack(entry.id);
+ return o;
+}
+function proof(c){
+ const response={};
+ for(const key of ['clientDataJSON','attestationObject','authenticatorData','signature','userHandle'])if(c.response[key])response[key]=pack(c.response[key]);
+ const extensions=c.getClientExtensionResults();
+ return {type:c.type,id:c.id,rawId:pack(c.rawId),response,extensions,clientExtensionResults:extensions};
+}
+async function call(path,body={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(r.status===409)throw Error('Yug is still working on your last request. Try again in a moment.');
+ if(!r.ok)throw Error('Could not finish. Check your PC and connection, then review again.');
+ const value=await r.json();
+ if(value.error)throw Object.assign(Error(value.error),{unpaired:value.unpaired});
+ return value;
+}
+const presets=[
+ ['chat','blue','Check my email'],
+ ['note','purple','Reply to an email','Reply to '],
+ ['pulse','teal','Brief me'],
+ ['pulse','blue','Wrap up my day'],
+ ['chat','purple','What do you remember?'],
+ ['note','teal','Remember something','Remember that '],
+ ['face','slate','Focus for an hour'],
+ ['note','blue','Make my weekly report'],
+ ['chat','teal','Call someone','Call '],
+ ['face','orange','Set a reminder','Remind me at '],
+ ['note','gold','Write a note','Take a note '],
+ ['search','purple','Find a file','Find file '],
+ ['pc','teal','Check PC status'],
+ ['folder','blue','Create a folder','Create folder '],
+ ['search','blue','Search the web on my PC','Search the web for '],
+ ['lock','slate','Lock my PC']
+];
+let expanded=false;
+function examples(){
+ const all=presets;
+ $('more').hidden=all.length<=4;
+ $('more').textContent=expanded?'Show less':'Show all';
+ $('more').setAttribute('aria-expanded',String(expanded));
+ $('examples').replaceChildren();
+ for(const [icon,color,label,value] of all.slice(0,expanded?all.length:4)){
+  const b=document.createElement('button');
+  b.innerHTML='<i aria-hidden="true" class="tile '+color+'"><svg><use href="#'+icon+'"/></svg></i><span>'+label+'<svg aria-hidden="true"><use href="#arrow"/></svg></span>';
+  b.onclick=()=>{$('request').value=value||label;changed();$('request').focus()};
+  $('examples').append(b);
+ }
+}
+function changed(){
+ $('clear').hidden=!$('request').value;
+ $('error').textContent='';
+}
+$('request').oninput=changed;
+$('clear').onclick=()=>{$('request').value='';changed();$('request').focus()};
+$('more').onclick=()=>{expanded=!expanded;examples()};
+$('info').onclick=()=>$('help').showModal();
+$('done').onclick=()=>$('help').close();
+function show(id,title='',sub=''){
+ for(const name of ['enter','install','setup','compose','confirm','result'])$(name).hidden=id!==name;
+ $('title').hidden=!title;
+ $('title').textContent=title;$('subtitle').textContent=sub;window.scrollTo(0,0);
+}
+function home(){
+ $('details').textContent=$('output').textContent='';options=null;
+ $('status').textContent='PC paired';$('status').classList.add('online');
+ changed();examples();show('compose');refresh();
+}
+function finish(r){
+ $('output').textContent=r.output;$('request').value='';$('details').textContent='';
+ $('nextStep').hidden=!r.next;$('nextStep').textContent=r.next?'Review next step':'';
+ $('dial').hidden=!r.tel;if(r.tel)$('dial').href='tel:'+r.tel;else $('dial').removeAttribute('href');
+ show('result',r.title,r.next||'');call('seen').catch(()=>{});
+ if(r.tel)location.href='tel:'+r.tel;   // opens the phone's own call screen; the button is there if the browser blocks it
+}
+// Runs when the app opens, comes back to the front, or returns home.
+async function refresh(){
+ let s;try{s=await call('state')}catch{return}
+ if($('compose').hidden)return;
+ if(s.result)return finish({...s.result,next:s.next});
+ $('waiting').hidden=!s.next;$('waitingTitle').textContent=s.next||'';
+ const can='PushManager' in window&&'Notification' in window;
+ $('notify').hidden=!s.push||s.notified&&Notification.permission==='granted'||!can&&!(ios&&!installed);
+ $('allow').hidden=!can;if(!can)$('notifyText').textContent='On iPhone, tap Share, then Add to Home Screen, and open Yug from there.';
+ pushKey=s.push;
+ $('inbox').hidden=!s.alerts.length;$('alerts').replaceChildren();
+ for(const a of s.alerts){
+  const row=document.createElement('div'),text=document.createElement('div');row.className='alert';
+  for(const [tag,value] of [['b',a.title],['p',a.body],['small',new Date(a.at).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})]]){const e=document.createElement(tag);e.textContent=value;text.append(e)}
+  row.append(text);
+  if(a.request){const b=document.createElement('button');b.textContent='Reply';b.onclick=()=>{$('request').value=a.request;changed();$('request').focus()};row.append(b)}
+  if(a.tel){const b=document.createElement('button');b.textContent='Call';b.onclick=()=>{location.href='tel:'+a.tel;call('dismiss',{token:a.id}).then(refresh).catch(()=>{})};row.append(b)}
+  const x=document.createElement('button');x.textContent='Clear';x.onclick=()=>act(async()=>{await call('dismiss',{token:a.id});await refresh()});row.append(x);
+  $('alerts').append(row);
+ }
+}
+let pushKey=null;
+// While the app is open, reminders are also read aloud with the phone's own free voices.
+navigator.serviceWorker?.addEventListener('message',e=>{
+ refresh();
+ if(!e.data.speak||!window.speechSynthesis)return;
+ const say=new SpeechSynthesisUtterance(e.data.speak);
+ say.lang=/[\u0a80-\u0aff]/.test(e.data.speak)?'gu-IN':/[\u0900-\u097f]/.test(e.data.speak)?'hi-IN':'en-IN';
+ speechSynthesis.speak(say);
+});
+$('allow').onclick=()=>act(async()=>{
+ if(await Notification.requestPermission()!=='granted')throw Error('Notifications are blocked. Allow them for Yug in this device’s settings.');
+ await navigator.serviceWorker.register('/sw.js');
+ const worker=await navigator.serviceWorker.ready;
+ await (await worker.pushManager.getSubscription())?.unsubscribe();
+ const subscription=await worker.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unpack(pushKey)});
+ await call('subscribe',{proof:subscription.toJSON()});
+ await refresh();
+});
+// The key is shown only while this dialog is open; the PC keeps just its hash.
+let siri=null;
+$('siriBox').hidden=!ios;
+$('siriStart').onclick=()=>{$('help').close();act(async()=>{siri=await call('siri-key');$('siriNote').textContent='';$('siri').showModal()})};
+$('siriDone').onclick=()=>$('siri').close();
+$('siri').addEventListener('close',()=>{siri=null});
+for(const [id,field,name] of [['copyAddress','address','Address'],['copyKey','key','Key']])$(id).onclick=async()=>{
+ try{await navigator.clipboard.writeText(siri[field]);$('siriNote').textContent=name+' copied.'}catch{$('siriNote').textContent='Couldn’t copy. '+name+': '+siri[field]}
+};
+$('later').onclick=()=>act(async()=>{await call('dismiss');await refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('compose').hidden)refresh()});
+async function act(fn){
+ $('error').textContent='';
+ for(const b of document.querySelectorAll('main button:not(dialog button)'))b.disabled=true;
+ try{await fn()}catch(e){
+  if(!$('title').hidden && $('title').textContent.includes('Connecting')) {
+    $('title').textContent='Connection unavailable';$('status').textContent='Offline';
+  }
+  $('error').textContent=e.name==='NotAllowedError'?'Passkey verification cancelled or unavailable.':e.message;
+  $('error').scrollIntoView({block:'nearest'});
+ }
+ finally{for(const b of document.querySelectorAll('button'))b.disabled=false}
+}
+$('pair').onclick=()=>act(async()=>{
+ const c=await navigator.credentials.create({publicKey:options});
+ await call('pair',{token,proof:proof(c)});home();
+});
+async function review(mode,text){
+ $('request').blur();$('status').textContent='Working…';
+ try{
+  const r=await call('review',{mode,text});
+  if(!r.options)return finish(r);
+  options=decode(r.options);$('details').textContent=r.details;
+  show('confirm',r.title,'Use your passkey within 90 seconds to approve.');
+ }finally{$('status').textContent='PC paired'}
+}
+$('review').onclick=()=>act(async()=>{
+ const text=$('request').value.trim();if(!text)throw Error('Enter a request first.');
+ await review('local',text);
+});
+$('nextStep').onclick=$('openWaiting').onclick=()=>act(()=>review('waiting'));
+$('cancel').onclick=()=>act(async()=>{home();await call('cancel')});
+$('approve').onclick=()=>act(async()=>{
+ const c=await navigator.credentials.get({publicKey:options});
+ options=null;
+ try{
+  $('subtitle').textContent='Waiting for your PC…';
+  finish(await call('approve',{proof:proof(c)}));
+ }catch(e){home();throw e}
+});
+$('again').onclick=home;
+function askCode(){
+ $('status').textContent='Not paired';
+ show('enter','Pair this device','In Yug on your PC, open Settings, then Phone & devices. Type the code you see there.');
+}
+async function register(){
+ try{options=decode((await call('register',{token})).options)}catch(e){token='';askCode();throw e}
+ $('status').textContent='Ready to pair';show('setup','Pair with Yug?','Only continue if the code came from your own PC. You’ll create a passkey on this device to approve each request.');
+}
+$('inBrowser').onclick=()=>act(register);
+$('next').onclick=()=>act(async()=>{token=$('code').value.trim();if(!token)throw Error('Type the code first.');await register()});
+$('code').onkeydown=e=>{if(e.key==='Enter')$('next').click()};
+$('request').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('review').click()};
+act(async()=>{
+ if(!window.PublicKeyCredential)throw Error('Open this link in Chrome, Safari or Edge with passkeys and a screen lock turned on.');
+ if(token&&ios&&!installed){
+  $('installCode').textContent=token.slice(0,4)+'-'+token.slice(4);$('status').textContent='Ready to install';
+  return show('install','Add Yug to your iPhone','This gives you the Yug app with notifications. The code works for five minutes.');
+ }
+ if(token)return register();
+ try{await call('state')}catch(e){if(e.unpaired)return askCode();throw e}
+ home();
+});
+</script></body></html>
