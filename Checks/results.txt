@@ -1,0 +1,265 @@
+PASS Open Calculator
+PASS Open Downloads
+PASS Open Chrome
+PASS Check PC status
+PASS Find file invoice
+PASS Create folder Projects
+PASS Take a note buy coffee
+PASS Search the web for jazz
+PASS Open wikipedia.org
+PASS Lock my PC
+PASS dictation
+PASS no appended command
+PASS literal notes
+PASS URL encoding
+PASS spoken yes
+PASS spoken no
+PASS other speech is not an answer
+PASS spoken question
+PASS spoken search
+PASS PowerShell keeps Hello
+PASS reject cmd.exe /c dir
+PASS reject run powershell
+PASS reject lock my pc
+PASS reject Approve
+PASS reject open file:///foo.com
+PASS reject open https://test.com@evil.com
+PASS reject open http://a.com
+PASS reject open javascript:alert(1)
+PASS reject open ms-settings:
+PASS reject powershell: whoami
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS invalid folder
+PASS Word needs lookup
+PASS registered exe
+PASS no path traversal in registry
+PASS AI cannot start a registry lookup
+PASS literal command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS reject hidden, multi-line or oversized command
+PASS review alone
+PASS failed owner verification
+PASS cancel
+PASS double click
+PASS lock or re-review during verification
+PASS one approved action
+PASS no replay
+PASS verification errors fail closed
+PASS AI decline sends nothing
+PASS mock AI needs fresh approval
+PASS second approval
+PASS failed work cannot be replayed
+PASS phone listens only on local proxy
+PASS reject other Tailscale users
+PASS require exact HTTPS origin
+PASS paired browser required
+PASS reject a shell plan on phone
+PASS phone prepares a passkey review
+PASS phone cancels
+PASS no work after cancelling phone review
+PASS no work without passkey approval
+PASS no pairing unless the PC invites a device
+PASS a new browser is asked for a code
+PASS Android pairs with a code that works once
+PASS a used code cannot pair another device
+PASS Mac pairs with a typed code beside the phone
+PASS both devices approve their own requests
+PASS one device cannot approve another's request
+PASS five wrong codes end the invitation
+PASS paired devices are remembered and no code is open
+PASS notification encryption matches the RFC 8291 example
+PASS refuse notification address http://web.push.apple.com/x
+PASS refuse notification address https://localhost/x
+PASS refuse notification address https://web.push.apple.com.evil.test/x
+PASS refuse notification address https://fcm.googleapis.com:444/x
+PASS refuse notification address https://192.168.1.1/x
+PASS iPhone turns notifications on
+PASS notification is signed and unreadable to the push service
+PASS an alert notifies the phone and shows in the app
+PASS a reply is prepared but not sent
+PASS result and next approval survive closing the app
+PASS another device can't see or use that approval
+PASS sending is only possible after a reviewed draft
+PASS the email is sent after its own passkey approval
+PASS an approved email can't be sent twice
+PASS an allowed question is answered at once
+PASS a failure is reported on the phone
+PASS several steps with one approval on the phone
+PASS the phone is asked for a missing time
+PASS a removed app stops getting notifications
+PASS app files need the owner's Tailscale account too
+PASS app file app.webmanifest
+PASS app file sw.js
+PASS app file icon-180.png
+PASS app file icon-512.png
+PASS call request: call Amit
+PASS call request: Yug, call Amit Shah
+PASS call request: phone omit
+PASS call request: please call amit from my phone
+PASS call request: Amit ko call karo
+PASS call request: अमित को कॉल करो
+PASS exact name first, or a number
+PASS an unknown person is never guessed
+PASS save and delete a contact
+PASS reminders and ordinary sentences are not calls
+PASS the link serves the phone app
+PASS link file sw.js
+PASS link file app.webmanifest
+PASS link file icon-192.png
+PASS the link has the current Mobile.html
+PASS the link has the current sw.js
+PASS the link has the current icon-180.png
+PASS the link has the current icon-192.png
+PASS the link has the current icon-512.png
+PASS nothing else is served
+PASS only this PC can use pc/pull
+PASS only this PC can use pc/reply
+PASS a wrong key is reported
+PASS an unpaired phone is asked for a code through the link
+PASS a phone pairs through the link
+PASS a passkey approval works through the link
+PASS an unpaired browser on the link can do nothing
+PASS call Amit gives the phone the number to confirm
+PASS briefing command
+PASS AI can only propose a reply draft
+PASS English detected
+PASS Hindi detected in Devanagari and romanized
+PASS Gujarati detected in script and romanized
+PASS Hindi with English words stays Hindi
+PASS language switch requests
+PASS long requests are not language switches
+PASS AI is told the reply script
+PASS Hindi spoken question
+PASS Gujarati spoken question
+PASS yes in three languages
+PASS no in three languages
+PASS localized lines
+PASS Hindi open calculator
+PASS Hinglish open calculator
+PASS Gujarati open calculator
+PASS Hinglish open downloads
+PASS Gujarati open downloads
+PASS Hindi note keeps original words
+PASS Gujarati note
+PASS Hindi lock, Gujarati status
+PASS Hinglish web search
+PASS no appended command in Hinglish
+PASS inbox overview in three languages
+PASS mail search by sender
+PASS draft reply request
+PASS PC commands stay commands
+PASS meeting recording requests
+PASS switch language request
+PASS questions go to chat
+PASS phrases shown in Guide.txt
+PASS name and request in one go
+PASS name in Hindi and Gujarati script
+PASS ordinary speech is not a call
+PASS bare wake phrase
+PASS possible calls are checked against a transcript
+PASS without transcripts a clear greeting is needed
+PASS email request: can you check my email?
+PASS email request: आप मेरा ईमेल चेक कर सकते हैं
+PASS email request: તું મારો ઈમેલ ચેક કરી શકે છે
+PASS email request: aap mera email check kar sakte hain
+PASS email request: tu maro email check kari shake chhe
+PASS reply language follows the request
+PASS polite request: can you open calculator?
+PASS polite request: क्या आप कैलकुलेटर खोल सकते हैं?
+PASS polite request: તું કેલ્ક્યુલેટર ખોલી શકે છે?
+PASS polite request: aap calculator khol sakte hain
+PASS polite request: tame calculator kholi shako chho
+PASS only English, Hindi and Gujarati scripts
+PASS Hindi written in Urdu script is transcribed again
+PASS offline call: look open downloads
+PASS offline call: youke open downloads
+PASS offline call: hehug can you check my email
+PASS offline call: hyuk
+PASS offline call: he hug remind me
+PASS offline call: hey, look open downloads
+PASS offline call: hei log
+PASS offline call: युग कैलकुलेटर खोलो
+PASS ordinary speech is not a call
+PASS small spelling slips are fixed
+PASS short misheard commands are recognized
+PASS Hindi and Gujarati text becomes sounds
+PASS reminder: remind me to call the vendor after lunch -> 2026-12-23 14:00 'call the vendor'
+PASS reminder: Remind me at 5 to send the report -> 2026-12-23 17:00 'send the report'
+PASS reminder: remind me in 20 minutes to check the oven -> 2026-12-23 11:20 'check the oven'
+PASS reminder: remind me tomorrow at 10:30 am to pay rent -> 2026-12-24 10:30 'pay rent'
+PASS reminder: Remind me at 2026-12-24 15:00 to call Priya -> 2026-12-24 15:00 'call Priya'
+PASS reminder: remind me to stretch at 9 am -> 2026-12-24 09:00 'stretch'
+PASS reminder: मुझे शाम 6 बजे वेंडर को कॉल करना याद दिलाना -> 2026-12-23 18:00 'वेंडर को कॉल करना'
+PASS reminder: મને કાલે સવારે 10 વાગ્યે રિપોર્ટ મોકલવાનું યાદ કરાવજે -> 2026-12-24 10:00 'રિપોર્ટ મોકલવાનું'
+PASS reminder: remind me at five pm to call the vendor -> 2026-12-23 17:00 'call the vendor'
+PASS reminder: मुझे शाम पांच बजे वेंडर को कॉल करना याद दिलाना -> 2026-12-23 17:00 'वेंडर को कॉल करना'
+PASS reminder: મને સાંજે છ વાગ્યે એક રિપોર્ટ મોકલવાનું યાદ કરાવજે -> 2026-12-23 18:00 'એક રિપોર્ટ મોકલવાનું'
+PASS reminder: remind me in ten minutes to call one vendor -> 2026-12-23 11:10 'call one vendor'
+PASS reminder: mujhe 30 minute baad chai yaad dilana -> 2026-12-23 11:30 'chai'
+PASS a reminder needs a time
+PASS reminder commands
+PASS announced 10 and 5 minutes before and at the time
+PASS a short reminder is not announced at once
+PASS spoken reminder in three languages
+PASS two actions in one review
+PASS two actions in Hindi
+PASS an unclear second part stays one action
+PASS AI can suggest several supported actions
+PASS one unsupported AI action rejects the whole suggestion
+PASS sending email always needs Windows Hello
+PASS reply request: Reply to Rahul saying 4 pm works
+PASS reply request: राहुल को जवाब दो कि 4 बजे ठीक है
+PASS reply request: પ્રિયાને નહીં, રાહુલ ને જવાબ આપો કે 4 વાગ્યે ચાલશે
+PASS a question about replying is chat
+PASS reply drafted for the right person
+PASS an unknown sender is not guessed
+PASS the exact email is shown before sending
+PASS inbox read by command
+PASS only mail that needs the owner raises an alert
+PASS demo inbox understands Gmail-style queries
+PASS demo inbox is clearly labeled
+PASS reject header injection
+PASS reject invalid recipient
+PASS no email without confirmation
+PASS editing during confirmation cancels the send
+PASS confirmed send goes through once
+PASS no resend of a sent draft
+PASS deadline found as a fact with its quote
+PASS Hindi request found as an inference
+PASS Gujarati deadline found
+PASS follow-ups are suggestions and promotions are skipped
+PASS overview sentences in Gujarati and Hindi
+PASS overview headings in Hindi and Gujarati
+PASS template reply in Hindi
+PASS template reply in Gujarati
+PASS UTF-8 MIME message
+PASS OAuth uses PKCE, loopback and limited scopes
+PASS Gmail list parsing
+PASS Gmail prefers the plain text part
+PASS Gmail calls carry the access token
+PASS nothing sent before confirmation
+PASS Gmail send returns the confirmed id
+PASS rules find the decision and action items
+PASS named owner and stated due date are kept
+PASS unclear owner and missing date are Unknown
+PASS Hindi meeting action items
+PASS Gujarati meeting action items
+PASS supported owner and date are kept
+PASS owner and date not in the evidence become Unknown
+PASS items not found in the transcript are flagged
+PASS decisions need evidence
+PASS minutes show unknowns and checks
+PASS AI minutes are checked against the transcript
+PASS AI requests are not stored and treat content as data
+PASS chat sends history and the Hindi rule
+PASS long recordings split into valid WAV parts
+264 checks passed.

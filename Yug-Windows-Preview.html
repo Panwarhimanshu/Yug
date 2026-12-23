@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;form-action 'none';base-uri 'none'">
+<title>Yug 1.1 · Windows desktop preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#b8d5fb;font:15px/1.4 "Segoe UI","Noto Sans",Arial,sans-serif;color:#141417;overflow:hidden;user-select:none;--blue:#0069dd;--muted:#62626a}
+button,textarea{color:inherit;background:transparent;font:inherit;padding:0;border:0;outline:none}button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;font-size:14px;color:var(--blue);padding:7px 9px;border:1px solid transparent}button:hover{border-color:#9dc7f0}button:active{opacity:.7}button:focus-visible{outline:2px solid #005bbb}svg{display:block;flex:none}img{display:block}h1,h2,p{margin:0}svg.line{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}#wall{position:fixed;inset:0;width:100%;height:100%}
+#desktop{height:calc(100dvh - 48px);display:grid;place-items:center;position:relative}
+#shortcut,.bin{position:absolute;left:9px;display:flex;flex-direction:column;align-items:center;gap:4px;width:80px;font-size:12px;color:white;text-shadow:0 1px 2px #172441,0 0 4px #001d4a;border-radius:4px;padding:6px 0}
+.bin{top:10px}#shortcut{top:100px}#shortcut:hover{background:#dceeff48;border-color:#fff5}#shortcut img{width:43px}#shortcut svg{position:absolute;left:17px;top:36px}
+#app{position:relative;display:flex;flex-direction:column;width:min(606px,calc(100vw - 20px));height:min(718px,calc(100% - 26px));border-radius:9px;background:#f2f2f7;box-shadow:0 0 0 1px #223f652f,0 10px 45px #09265747,0 3px 7px #12204518;overflow:hidden}
+#app.full{width:100%;height:100%;border-radius:0}
+.titlebar{display:flex;background:#fff;height:33px;align-items:center;padding-left:10px;font-size:12px;gap:7px;flex:none}
+.titlebar img{width:16px}.titlebar span{margin-right:auto}
+.frame{display:flex;height:100%}.frame button{width:46px;border:none;border-radius:0;color:#141417}.frame button:hover{background:#eee}.frame #close:hover{background:#cd1725;color:white}
+#main{display:flex;flex-direction:column;min-height:0;flex:1;width:min(100%,700px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:19px 22px 14px 28px}h1{font-size:34px;letter-spacing:-1px;line-height:45px}nav{display:flex;align-items:center}nav svg.line{width:16px}
+article{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:6px 26px 10px;display:flex;flex-direction:column}
+#editor{padding-bottom:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;background:#e2e2e8;border-radius:12px;gap:1px}
+.tabs button{color:var(--muted)}.tabs .active{background:white;color:#111;font-weight:600}
+.compose{margin-top:15px;background:white;border-radius:16px;padding:15px 16px}
+textarea{width:100%;display:block;resize:none;min-height:98px;font-size:18px;padding:1px 3px;caret-color:var(--blue);user-select:text}textarea::placeholder{color:#797983}
+.actions,.caption{display:flex;align-items:center;justify-content:space-between}.actions{margin-top:10px}#mic{gap:9px;padding:6px;margin-right:auto}
+.primary,.alt{background:var(--blue);color:white;padding:11px 23px;font-weight:600}.alt{background:white;color:var(--blue);padding:10px 14px}
+.caption{margin:16px -6px 6px 2px;height:36px}h2{font-size:19px;font-weight:600;letter-spacing:-.4px}
+#list{background:white;border-radius:15px;padding:2px 5px}
+#list button{width:100%;justify-content:flex-start;font-size:15px;color:#151518;gap:12px;padding:0 11px;border:none;border-radius:9px}
+#list button:hover{background:#eef3fa}
+#list span{display:flex;justify-content:space-between;align-items:center;flex:1;text-align:left;min-height:47px;padding:12px 0}
+#list button+button span{border-top:1px solid #e7e7ec}
+#list i{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:white}#list svg{stroke-width:2}#list span svg{color:#92929d;stroke-width:1.65;width:16px}
+footer{text-align:center;font-size:13px;color:var(--muted);margin:8px 18px 18px}
+#panel{margin:auto 0;width:100%}h3{font-size:27px;font-weight:600;line-height:1.25;letter-spacing:-.5px;margin:0 0 8px}
+p{color:var(--muted);line-height:22px;margin-bottom:19px}#box{border-radius:15px;background:white;white-space:pre-wrap;padding:16px;overflow-wrap:anywhere;max-height:260px;overflow:auto;user-select:text}
+#panel .actions{justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+#notice{color:#8e4218;margin-top:10px}
+#taskbar{position:relative;display:flex;height:48px;align-items:center;background:#e7f2ffe8;backdrop-filter:blur(22px);border-top:1px solid #ffffff90;justify-content:center;gap:16px;font-size:12px}
+#barapp{width:40px;height:40px;padding:5px;position:relative;border-radius:5px;background:#fff9;box-shadow:0 1px 2px #15395b14}#barapp img{width:25px}#barapp:after{content:'';height:3px;width:16px;background:#036abb;position:absolute;bottom:0;border-radius:3px}#barapp.off{background:none;box-shadow:none}#barapp.off:after{display:none}
+.search{display:flex;gap:9px;align-items:center;border:1px solid #cfd9e9;background:#ffffffbc;border-radius:30px;padding:0 12px;height:32px;width:166px;color:#383a40;font-size:13px}
+.tray{position:absolute;right:16px;display:flex;gap:11px;align-items:center;text-align:right}.tray svg.line{width:16px}
+.preview{position:absolute;left:16px;font-size:12px;color:#45576d}
+[hidden]{display:none!important}
+@media(max-width:850px){.search,.tray,.preview{display:none}#desktop{height:calc(100dvh - 42px)}#taskbar{height:42px}}
+@media(max-width:560px){header{padding:10px 12px 9px 17px}nav button{padding:5px 6px}article{padding:4px 14px}h1{font-size:28px}.tabs button{padding-inline:2px;font-size:13px}.primary{padding-inline:13px}textarea{font-size:16px;min-height:78px}footer{margin:6px 4px 10px;font-size:12px}#app{height:calc(100% - 12px)}}
+</style></head><body>
+<svg id="wall" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#b5d8fc"/><stop offset="1" stop-color="#e1efff"/></linearGradient>
+ <linearGradient id="fold" x1=".35" y1=".08" x2=".66" y2=".91"><stop stop-color="#b4f5ff"/><stop offset=".14" stop-color="#56bdfd"/><stop offset=".35" stop-color="#177afe"/><stop offset=".65" stop-color="#0948dc"/><stop offset="1" stop-color="#071c89"/></linearGradient>
+ <linearGradient id="ribbon" x1=".08" y1=".14" x2=".6" y2=".8"><stop stop-color="#b2f0ff"/><stop offset=".21" stop-color="#379fff"/><stop offset=".6" stop-color="#0051f9"/><stop offset="1" stop-color="#00229d"/></linearGradient>
+ <linearGradient id="edge" x1=".15" y1=".6" x2=".5" y2=".92"><stop stop-color="#32c3ff"/><stop offset=".58" stop-color="#0068fb"/><stop offset="1" stop-color="#0040dd"/></linearGradient>
+ <linearGradient id="inside" x1=".16" y1=".18" x2=".84" y2=".73"><stop stop-color="#0043eb"/><stop offset=".5" stop-color="#001591"/><stop offset="1" stop-color="#1234a3"/></linearGradient>
+ <linearGradient id="lip" x1=".4" y1="0" x2=".64" y2="1"><stop stop-color="#6fd4ff"/><stop offset=".25" stop-color="#268bff"/><stop offset=".6" stop-color="#0048f2"/><stop offset="1" stop-color="#091788"/></linearGradient>
+</defs>
+<rect width="1440" height="900" fill="url(#sky)"/>
+<g id="folds"></g></svg>
+<div id="desktop">
+<div class="bin"><svg viewBox="0 0 42 44" width="42" height="44" aria-hidden="true"><path d="M5 6Q21 1 37 6L33 39Q21 43 9 39Z" fill="#f3f9ff" stroke="#b2c4d5"/><path d="M8 8L12 37L19 39L17 9 M27 9L26 39L32 37L35 9" fill="#d9e5f1"/><ellipse cx="21" cy="6" rx="16" ry="4" fill="#c8d4e1" stroke="white" stroke-width="2"/><path d="M14 21L17 16L20 21M17 17L12 27L17 27M20 15H24L28 22L24 21M29 24L27 28H20L22 25" stroke="#2882c7" stroke-width="2" fill="none"/></svg>Recycle Bin</div>
+<button id="shortcut" title="Open Yug preview"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNTciIGZpbGw9IiMwODc4ZWUiLz4KPHBhdGggZD0iTTY0IDY1TDEyOCAxMzciIHN0cm9rZT0iIzlmZGNmZiIgc3Ryb2tlLXdpZHRoPSIzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOTIgNjVMMTM5IDEyNFExMjggMTM2IDEyOCAxNTFWMTk3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K" alt=""><svg width="15" height="15" viewBox="0 0 15 15"><rect width="15" height="15" rx="2" fill="white"/><path d="M2 13Q2 5 7 5V2L13 6L7 11V8Q4 8 2 13" fill="#144b9a"/></svg>Yug</button>
+<section id="app">
+<div class="titlebar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNTciIGZpbGw9IiMwODc4ZWUiLz4KPHBhdGggZD0iTTY0IDY1TDEyOCAxMzciIHN0cm9rZT0iIzlmZGNmZiIgc3Ryb2tlLXdpZHRoPSIzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOTIgNjVMMTM5IDEyNFExMjggMTM2IDEyOCAxNTFWMTk3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K" alt=""><span>Yug</span><div class="frame">
+<button id="minimize" aria-label="Minimize"><svg width="10" height="10"><path d="M0 5.5H10" stroke="black"/></svg></button>
+<button id="maximize" aria-label="Maximize"><svg width="10" height="10"><rect x=".5" y=".5" width="9" height="9" rx="1" fill="none" stroke="black"/></svg></button>
+<button id="close" aria-label="Close"><svg width="10" height="10"><path d="M0 0L10 10M10 0L0 10" stroke="currentColor"/></svg></button></div></div>
+<div id="main"><header><h1>Yug</h1>
+<nav id="menu"><button id="phone">iPhone</button><button id="key">API key</button><button id="lock"><svg class="line" viewBox="0 0 18 20"><rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6A4 4 0 0 1 13 6V8"/></svg>Lock</button></nav></header>
+<article id="body">
+<div id="editor">
+<p id="hint" hidden></p>
+<div class="tabs"><button class="active">My PC</button><button>OpenAI</button><button>PowerShell</button></div>
+<div class="compose"><textarea id="entry" aria-label="Sample request" spellcheck="false" placeholder="What would you like to do?" maxlength="6000"></textarea>
+<div class="actions"><button id="mic"><svg class="line" viewBox="0 0 18 20"><rect x="6" y="1" width="6" height="12" rx="3"/><path d="M2.5 9A6.5 6.5 0 0 0 15.5 9M9 16V19M6 19H12"/></svg>Speak</button><button id="review" class="primary">Review request</button></div></div>
+<div class="caption"><h2 id="heading">Shortcuts</h2><button id="expand">Show all</button></div>
+<div id="list"></div><div id="notice" hidden></div>
+</div>
+<div id="panel" hidden><h3 id="question"></h3><p id="explain"></p><div id="box"></div><div class="actions"><button id="back" class="alt">Cancel</button><button id="next" class="primary">Approve once</button></div></div>
+</article>
+<footer id="foot">Yug locks after two minutes of inactivity.</footer></div>
+</section></div>
+<div id="taskbar"><span class="preview">Windows 11 preview</span>
+<svg width="24" height="24" viewBox="0 0 24 24"><path fill="#0878e5" d="M0 0H11V11H0ZM13 0H24V11H13ZM0 13H11V24H0ZM13 13H24V24H13Z"/></svg>
+<div class="search"><svg class="line" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="m16 16 5 5"/></svg>Search</div>
+<svg width="26" height="25" viewBox="0 0 26 25"><path d="M2 2H11L14 5H24Q26 5 26 7V18H0V4Q0 2 2 2" fill="#eea027"/><rect x="3" y="7" width="20" height="10" fill="#def2ff"/><path d="M0 8H11L13 10H26V21Q26 23 24 23H2Q0 23 0 21Z" fill="#ffcf46"/><path d="M7 16H19V19H7Z" fill="#018fea"/></svg>
+<button id="barapp" title="Yug"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+CjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNTciIGZpbGw9IiMwODc4ZWUiLz4KPHBhdGggZD0iTTY0IDY1TDEyOCAxMzciIHN0cm9rZT0iIzlmZGNmZiIgc3Ryb2tlLXdpZHRoPSIzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xOTIgNjVMMTM5IDEyNFExMjggMTM2IDEyOCAxNTFWMTk3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K" alt="Yug"></button>
+<div class="tray"><svg class="line" viewBox="0 0 24 24"><path d="M5 15L12 8 19 15"/></svg><svg class="line" viewBox="0 0 24 24"><path d="M1 8Q12-1 23 8M5 12Q12 6 19 12M8 16Q12 13 16 16M11 20H13"/></svg><svg class="line" viewBox="0 0 24 24"><path d="M2 9H6L11 5V19L6 15H2ZM15 9Q18 12 15 15M18 6Q24 12 18 18"/></svg><span>10:24 AM<br>6/18/2026</span></div></div>
+<script>
+const $=s=>document.getElementById(s);
+const entries=[["Check PC status", "", "#0BA88E", "M1 12H6L9.6 3 14 21 17.3 12H23"], ["Open Downloads", "", "#1384F9", "M2 6Q2 4 4 4H10L12 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18Z M2 10H22"], ["Write a note", "Take a note ", "#E9AA13", "M12 4H5Q3 4 3 6V19Q3 21 5 21H18Q20 21 20 19V12 M8 16L12 15 22 5 19 2 9 12Z M16 5L19 8"], ["Find a file", "Find file ", "#8264E7", "M17.7 10.5 A7.2 7.2 0 1 1 3.3 10.5 A7.2 7.2 0 1 1 17.7 10.5 M16 16L21.5 21.5"], ["Open Calculator", "", "#FF921C", "M5 2H19V22H5Z M8 6H16M9 11H11M14 11H16M9 15H11M14 15H16M9 18H11M14 18H16"], ["Create a folder", "Create folder ", "#1384F9", "M2 6Q2 4 4 4H10L12 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18Z M2 10H22"], ["Open Settings", "", "#636E81", "M2 4H22V17H2Z M12 17V21M8 21H16"], ["Search the web", "Search the web for ", "#1384F9", "M17.7 10.5 A7.2 7.2 0 1 1 3.3 10.5 A7.2 7.2 0 1 1 17.7 10.5 M16 16L21.5 21.5"], ["Lock my PC", "", "#636E81", "M5 10H19V21H5Z M8 10V7 A4 4 0 0 1 16 7V10M12 14V17"], ["Draft an email", "Draft an email about ", "#1384F9", "M12 4H5Q3 4 3 6V19Q3 21 5 21H18Q20 21 20 19V12 M8 16L12 15 22 5 19 2 9 12Z M16 5L19 8"], ["Explain a topic", "Explain ", "#8264E7", "M17.7 10.5 A7.2 7.2 0 1 1 3.3 10.5 A7.2 7.2 0 1 1 17.7 10.5 M16 16L21.5 21.5"], ["Get help with Windows", "How do I ", "#0BA88E", "M2 4H22V17H2Z M12 17V21M8 21H16"], ["Show date and time", "Get-Date", "#636E81", "M4 5L11 12 4 19M12 19H22"], ["List file system drives", "Get-PSDrive -PSProvider FileSystem", "#1384F9", "M4 5L11 12 4 19M12 19H22"]];
+let page=0, expanded=false, drafts=['','',''], previewLock=false;
+const ranges=[[0,9],[9,12],[12,14]];
+const blades=[
+ ['fold', 'M1450 795C1140 820 760 290 967 127C1099 23 1121 302 1301 179C1420 98 1575 125 1660 296L1640 950H990Z',20,8,7],
+ ['ribbon','M-210 721C67 574 89 70 392 216C584 311 752 695 835 972L-180 1033Z',18,8,11],
+ ['inside','M-145 924C50 463 152 247 339 339C511 418 430 802 920 808L932 1199H-190Z',9,5,5],
+ ['fold','M710 805C979 396 1073 107 1235 263C1401 423 1069 471 1458 543C1560 562 1603 782 1548 972H707Z',20,8,9],
+ ['inside','M736 845C871 656 1119 191 1259 355C1407 528 1044 616 1485 588L1608 982H686Z',9,6,5],
+ ['edge','M-150 583C-28 325 156 335 262 496C401 708 516 519 676 643L690 1064H-200Z',12,4,7],
+ ['lip','M-211 626C4 382 163 453 292 575C443 726 575 562 839 633L854 1102H-200Z',13,5,7],
+ ['ribbon','M904 908C988 731 1016 410 1123 471C1227 527 1200 774 1450 505L1619 953H900Z',12,4,6],
+ ['fold','M548 929C707 692 1077 894 1277 576C1382 404 1512 430 1615 591L1647 1054H582Z',17,1,9],
+ ['lip','M-240 440C-47 400 128 623 280 675C499 756 732 532 959 741C1106 872 1463 593 1594 463L1615 1132H-200Z',15,1,9]
+];
+for(const [color,d,n,dx,dy] of blades){
+ for(let i=0;i<=n;i++){
+ const element=document.createElementNS('http://www.w3.org/2000/svg','path');
+ element.setAttribute('d',d);element.setAttribute('transform','translate('+i*dx+' '+i*dy+')');
+ element.setAttribute('fill','url(#'+color+')');
+ element.setAttribute('stroke',i===0?'#99edff':'#c4f7ff');element.setAttribute('stroke-opacity',i===0?0.7:0.17);
+ element.setAttribute('stroke-width',i===0?2:.85);
+ $('folds').append(element);
+ }
+}
+function list(){
+ const all=entries.slice(...ranges[page]);
+ $('list').replaceChildren();$('expand').hidden=page!==0;$('expand').textContent=expanded?'Show less':'Show all';
+ for(let [label,text,color,d] of all.slice(0,expanded?9:4)){
+  const btn=document.createElement('button');
+  btn.innerHTML='<i style="background:'+color+'"><svg viewBox="0 0 24 24" class="line"><path d="'+d+'"/></svg></i><span>'+label+'<svg class="line" viewBox="0 0 16 16"><path d="M13 13L3 3M3 12V3H12"/></svg></span>';
+  btn.onclick=()=>{$('entry').value=text||label;$('entry').focus();$('notice').hidden=true};
+  $('list').appendChild(btn);
+ }
+}
+function home(){
+ $('editor').hidden=false;$('panel').hidden=true;$('notice').hidden=true;
+ $('menu').hidden=false;$('key').hidden=false;$('phone').hidden=false;
+ $('foot').textContent='Yug locks after two minutes of inactivity.';$('body').scrollTop=0;
+ const tabs=Array.from(document.querySelectorAll('.tabs button'));
+ tabs.forEach((t,i)=>t.classList.toggle('active',i===page));
+ $('heading').textContent=page?'Examples':'Shortcuts';
+ $('entry').placeholder=['What would you like to do?','What would you like to ask?','Example: Get-Date'][page];
+ $('review').textContent=['Review request','Review message','Review command'][page];
+ $('mic').hidden=page===2;$('hint').hidden=page===0;
+ $('hint').textContent=['','Review your message before sending it to OpenAI. API charges may apply.','PowerShell runs as you. Only enter commands you understand. They can permanently change your PC.'][page];
+ expanded=false;list();
+}
+function panel(title,desc,details,button='Approve once',action=finish){
+ $('editor').hidden=true;$('panel').hidden=false;$('key').hidden=true;$('phone').hidden=true;
+ $('question').textContent=title;$('explain').textContent=desc;$('box').hidden=!details;$('box').textContent=details;
+ $('next').textContent=button;$('next').onclick=action;$('back').hidden=button==='Back'||button==='New request';
+ $('foot').textContent='Interactive preview only. No actions will run.';
+ $('body').scrollTop=0;
+}
+function finish(){panel('Preview complete','In Yug, Windows Hello would verify your approval here. This preview didn’t run anything.','','New request',()=>{$('entry').value='';home()})}
+$('review').onclick=()=>{
+ const s=$('entry').value.trim();
+ if(!s){$('entry').focus();return}
+ let t='Review request',info=s;
+ if(page===2){t='Run this PowerShell command?';info='Windows PowerShell • Current user • Starts in your home folder\nThis can permanently change files or share private data. Only run a command you understand.\n\n'+s}
+ else if(page===1){t='Send this request to OpenAI?';info='OpenAI  •  gpt-4.1-mini  •  API charges may apply\nThe app sends this text and fixed instructions. It attaches no files, previous requests or PC results.\n\n'+s}
+ else if(/^check pc status$/i.test(s)){t='Read PC status?';info='Show the Windows version, processor count and free space on the system drive.'}
+ else if(/^open downloads$/i.test(s)){t='Open this folder?';info='Show this location in File Explorer.\n\nC:\\Users\\You\\Downloads'}
+ else if(/^open /i.test(s))t='Open this app?';
+ else if(/^take a note /i.test(s))t='Save this note?';
+ else if(/^find file /i.test(s))t='Search your files?';
+ else if(/^lock my pc$/i.test(s))t='Lock this PC?';
+ else if(/^create folder /i.test(s))t='Create this folder?';
+ else if(/^search the web/i.test(s))t='Search the web?';
+ else return panel('Sample requests','Choose a shortcut to see a sample review. The real request parser is available in the installed app.','','Back',home);
+ panel(t,'Use Windows Hello to approve this action once.',info);
+};
+document.querySelectorAll('.tabs button').forEach((t,i)=>t.onclick=()=>{drafts[page]=$('entry').value;page=i;$('entry').value=drafts[i];home()});
+$('expand').onclick=()=>{expanded=!expanded;list()};
+$('back').onclick=home;
+$('mic').onclick=()=>{$('notice').textContent='Preview only. The installed app listens for one request when you select Speak.';$('notice').hidden=false};
+$('phone').onclick=()=>panel('Use Yug from your iPhone','Connect both devices to your private Tailscale account. Enable MagicDNS and HTTPS certificates in its DNS settings. Turn on private phone access with Windows Hello.','Yug uses Tailscale Serve on private port 8443 until you stop access or close Yug. Your PC’s DNS name will appear in public certificate logs. Each action requires a phone passkey. PowerShell and key management stay on this PC.','Enable with Windows Hello',finish);
+$('key').onclick=()=>panel('OpenAI API key','In Yug, Windows encrypts your key for your account. Key entry is disabled in this preview.','','Back',home);
+$('lock').onclick=()=>{
+ previewLock=true;page=0;drafts=['','',''];$('entry').value='';
+ panel('Unlock Yug','Use Windows Hello to start a private session.','','Unlock with Windows Hello',()=>{previewLock=false;home()});
+ $('menu').hidden=true;$('back').hidden=true;
+};
+function hide(value){$('app').hidden=value;$('barapp').classList.toggle('off',value)}
+$('minimize').onclick=()=>hide(true);
+$('maximize').onclick=()=>$('app').classList.toggle('full');
+$('close').onclick=()=>{$('lock').click();hide(true)};
+$('shortcut').onclick=()=>hide(false);
+$('barapp').onclick=()=>hide(!$('app').hidden);
+document.onkeydown=e=>{
+ if(previewLock||$('app').hidden)return;
+ if(e.key==='Escape'){$('editor').hidden?home():$('lock').click()}
+ if(e.key==='Enter'&&e.ctrlKey&&!$('editor').hidden)$('review').click();
+};
+home();
+</script></body></html>

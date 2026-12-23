@@ -1,0 +1,359 @@
+<Window x:Class="Yug.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Yug"
+ Width="606" Height="718" MinWidth="468" MinHeight="430" WindowStartupLocation="CenterScreen"
+ Background="#08141C" Foreground="#EEF6F9" FontFamily="Segoe UI" FontSize="15"
+ UseLayoutRounding="True" Loaded="Start" Closing="OnClosing" Closed="OnClosed" PreviewKeyDown="KeyDownHandler"
+ PreviewMouseDown="TouchSession" PreviewMouseWheel="TouchSession">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Raised" Color="#1E4152"/>
+  <SolidColorBrush x:Key="Muted" Color="#A9BFCA"/>
+  <SolidColorBrush x:Key="Blue" Color="#7FE3F5"/>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#0E1F2A"/><Setter Property="Foreground" Value="{StaticResource Blue}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Padding" Value="14,10"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="10"
+      BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#4FA9BC"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#EEF6F9"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".62"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".55"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="9,7"/>
+   <Setter Property="FontWeight" Value="Normal"/>
+  </Style>
+  <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="{StaticResource Blue}"/><Setter Property="Foreground" Value="#041C24"/>
+   <Setter Property="Padding" Value="23,11"/>
+  </Style>
+  <Style x:Key="Shortcut" TargetType="Button">
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Row" Background="Transparent" CornerRadius="9" Padding="11,0">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="24"/></Grid.ColumnDefinitions>
+      <Border Background="{Binding Fill}" CornerRadius="7" Width="28" Height="28" HorizontalAlignment="Left" VerticalAlignment="Center">
+       <Viewbox Width="18" Height="18">
+        <Canvas Width="24" Height="24"><Path Data="{Binding Icon}" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas>
+       </Viewbox>
+      </Border>
+      <Border Grid.Column="1" Grid.ColumnSpan="2" BorderThickness="{Binding Divider}" BorderBrush="#1C3542" Padding="0,13">
+       <TextBlock Text="{Binding Title}" VerticalAlignment="Center" Foreground="#EEF6F9" FontSize="15"/>
+      </Border>
+      <Path Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Stroke="#7D97A4" StrokeThickness="1.5" StrokeLineJoin="Round" Data="M12,12 L2,2 M2,11 V2 H11"/>
+     </Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#132B39"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="Background" Value="#18384A"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Row" Property="Background" Value="#18384A"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#EEF6F9"/>
+   <Setter Property="CaretBrush" Value="{StaticResource Blue}"/><Setter Property="FontSize" Value="18"/>
+   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+   <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="1"/>
+   <Setter Property="IsUndoEnabled" Value="False"/>
+  </Style>
+  <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#EEF6F9"/></Style>
+  <Style TargetType="ListBox"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#EEF6F9"/></Style>
+  <Style x:Key="Field" TargetType="TextBox">
+   <Setter Property="Background" Value="#0E1F2A"/><Setter Property="Foreground" Value="#EEF6F9"/>
+   <Setter Property="FontSize" Value="15"/><Setter Property="Padding" Value="8,6"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="BorderBrush" Value="#2A4756"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="CaretBrush" Value="{StaticResource Blue}"/>
+   <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+  </Style>
+  <Style x:Key="Section" TargetType="TextBlock">
+   <Setter Property="FontSize" Value="19"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="1,18,0,8"/>
+  </Style>
+  <Style x:Key="Note" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="1,4,1,8"/><Setter Property="LineHeight" Value="20"/>
+  </Style>
+ </Window.Resources>
+ <Grid MaxWidth="700">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="28,19,22,10" LastChildFill="False">
+   <TextBlock Text="Yug" FontSize="34" FontWeight="Bold" VerticalAlignment="Center"/>
+   <Border x:Name="StatusPill" Margin="14,4,0,0" Padding="10,4" CornerRadius="12" Background="#0F222E" VerticalAlignment="Center" Visibility="Collapsed">
+    <StackPanel Orientation="Horizontal">
+     <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#0BA88E" VerticalAlignment="Center"/>
+     <TextBlock x:Name="StatusText" Margin="7,0,0,0" FontSize="13" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+     <Button x:Name="StopButton" Style="{StaticResource Link}" Padding="8,0,0,0" FontSize="13" Content="Stop" Click="StopClick" Visibility="Collapsed" ToolTip="Stop speaking or listening (Esc)"/>
+    </StackPanel>
+   </Border>
+   <StackPanel x:Name="Account" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+    <Button Style="{StaticResource Link}" Click="LockClick" ToolTip="Lock Yug (Esc)">
+     <StackPanel Orientation="Horizontal">
+      <Path VerticalAlignment="Center" Stroke="{StaticResource Blue}" StrokeThickness="1.5" Data="M2,7 H12 Q14,7 14,9 V15 Q14,17 12,17 H2 Q0,17 0,15 V9 Q0,7 2,7 M3,7 V5 A4,4 0 0 1 11,5 V7"/>
+      <TextBlock Margin="6,0,0,0" Text="Lock"/>
+     </StackPanel>
+    </Button>
+   </StackPanel>
+  </DockPanel>
+  <Border x:Name="Nav" Grid.Row="1" Background="#0F222E" CornerRadius="12" Padding="3" Margin="26,0,26,8" Visibility="Collapsed">
+   <UniformGrid Rows="1">
+    <Button x:Name="NavHome" Style="{StaticResource Link}" Content="Assistant" Click="NavClick"/>
+    <Button x:Name="NavMail" Style="{StaticResource Link}" Content="Email" Click="NavClick"/>
+    <Button x:Name="NavMeet" Style="{StaticResource Link}" Content="Meetings" Click="NavClick"/>
+    <Button x:Name="NavSettings" Style="{StaticResource Link}" Content="Settings" Click="NavClick"/>
+   </UniformGrid>
+  </Border>
+  <Border x:Name="RecordingBanner" Grid.Row="2" Background="#3B1D1E" CornerRadius="12" Padding="14,8" Margin="26,0,26,8" Visibility="Collapsed">
+   <DockPanel>
+    <Button DockPanel.Dock="Right" Foreground="#FF9C94" Content="Stop recording" Click="StopRecordingClick"/>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Ellipse Width="11" Height="11" Fill="#D93025" VerticalAlignment="Center"/>
+     <TextBlock x:Name="RecordingText" Margin="9,0,0,0" FontWeight="SemiBold" Foreground="#FFC2BC" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Row="3">
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="26,6,26,10">
+     <StackPanel x:Name="Body" VerticalAlignment="Center" Margin="0,0,0,8">
+      <TextBlock x:Name="Flag" FontSize="14" Foreground="{StaticResource Muted}" FontWeight="SemiBold" Margin="1,0,0,6"/>
+      <TextBlock x:Name="Heading" FontSize="27" FontWeight="SemiBold" Margin="0,0,0,8" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="22" Margin="1,0,1,19"/>
+      <StackPanel x:Name="Composer" Visibility="Collapsed">
+       <Border Background="#0F222E" CornerRadius="12" Padding="3" Margin="0,0,0,15">
+        <UniformGrid Rows="1">
+         <Button x:Name="Local" Style="{StaticResource Link}" Content="My PC" Click="ModeClick"/>
+         <Button x:Name="AI" Style="{StaticResource Link}" Content="OpenAI" Click="ModeClick"/>
+         <Button x:Name="Terminal" Style="{StaticResource Link}" Content="PowerShell" Click="ModeClick"/>
+        </UniformGrid>
+       </Border>
+       <Border x:Name="ChatBox" Background="#0E1F2A" CornerRadius="16" Padding="14,10" Margin="0,0,0,12" Visibility="Collapsed">
+        <ScrollViewer x:Name="ChatScroll" MaxHeight="300" VerticalScrollBarVisibility="Auto">
+         <StackPanel x:Name="ChatLog"/>
+        </ScrollViewer>
+       </Border>
+       <Border Background="#0E1F2A" CornerRadius="16" Padding="16,15,16,15">
+        <StackPanel>
+         <Grid Margin="0,0,0,10">
+          <TextBlock x:Name="Placeholder" Foreground="#8FA6B2" FontSize="18" Margin="3,1" IsHitTestVisible="False" TextWrapping="Wrap"/>
+          <TextBox x:Name="Entry" MinHeight="98" MaxHeight="154" AcceptsReturn="True" TextChanged="TextChanged" AutomationProperties.Name="Your request"/>
+         </Grid>
+         <DockPanel LastChildFill="False">
+          <Button x:Name="Mic" Click="Speak" Style="{StaticResource Link}" Padding="6,8" ToolTip="Listen for one request" AutomationProperties.Name="Speak a request">
+           <StackPanel Orientation="Horizontal">
+            <Path Stroke="{StaticResource Blue}" StrokeThickness="1.7" Data="M5,4 A3,3 0 0 1 11,4 L11,9 A3,3 0 0 1 5,9 Z M1.5,8 A6.5,6.5 0 0 0 14.5,8 M8,15 V18 M5,18 H11"/>
+            <TextBlock x:Name="MicText" Margin="9,0,0,0" Text="Speak" VerticalAlignment="Center"/>
+           </StackPanel>
+          </Button>
+          <Button x:Name="Review" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Review request" Click="ReviewClick" ToolTip="Ctrl+Enter"/>
+         </DockPanel>
+        </StackPanel>
+       </Border>
+       <DockPanel Margin="2,16,-6,6" LastChildFill="False">
+        <TextBlock x:Name="ListHeading" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Text="Shortcuts"/>
+        <Button x:Name="More" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="Show all" Click="MoreClick"/>
+       </DockPanel>
+       <Border Background="#0E1F2A" CornerRadius="15" Padding="5,2"><StackPanel x:Name="Examples"/></Border>
+      </StackPanel>
+      <StackPanel x:Name="SecretPanel" Visibility="Collapsed">
+        <Border Background="#0E1F2A" CornerRadius="12" Padding="12">
+         <PasswordBox x:Name="Secret" Padding="3" MaxLength="600" FontSize="16" Background="#0E1F2A" Foreground="#EEF6F9" CaretBrush="{StaticResource Blue}" BorderThickness="0" AutomationProperties.Name="OpenAI API key"/>
+        </Border>
+        <TextBlock x:Name="KeyState" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="1,10,1,0"/>
+      </StackPanel>
+      <Image x:Name="PairImage" Visibility="Collapsed" Width="246" Height="246" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+      <Border x:Name="Report" Visibility="Collapsed" Background="#0E1F2A" CornerRadius="15" Padding="15">
+       <TextBox x:Name="Details" MaxHeight="264" FontSize="15" IsReadOnly="True"/>
+      </Border>
+      <TextBlock x:Name="Notice" Foreground="#FFC49A" TextWrapping="Wrap" Margin="3,10,3,0" Visibility="Collapsed"/>
+      <WrapPanel x:Name="Buttons" HorizontalAlignment="Right" Margin="0,18,0,0">
+       <Button x:Name="Back" Margin="0,0,10,5" Content="Cancel" Click="GoBack"/>
+       <Button x:Name="Remove" Foreground="#FF9C94" Margin="0,0,10,5" Content="Remove key" Click="RemoveKey"/>
+       <Button x:Name="Next" Margin="0,0,0,5" Style="{StaticResource Primary}" Click="ContinueClick"/>
+      </WrapPanel>
+     </StackPanel>
+    </ScrollViewer>
+   <ScrollViewer x:Name="PanelScroll" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="26,6,26,10">
+    <StackPanel Margin="0,0,0,8">
+     <TextBlock x:Name="PanelNotice" Foreground="#FFC49A" TextWrapping="Wrap" Margin="2,0,2,8" Visibility="Collapsed" AutomationProperties.LiveSetting="Assertive"/>
+
+     <!-- EMAIL -->
+     <StackPanel x:Name="MailPanel" Visibility="Collapsed">
+      <TextBlock x:Name="MailTitle" FontSize="25" FontWeight="SemiBold" Text="Email" TextWrapping="Wrap"/>
+      <TextBlock x:Name="MailHint" Style="{StaticResource Note}"/>
+      <WrapPanel x:Name="MailSetup">
+       <Button x:Name="ConnectGmail" Style="{StaticResource Primary}" Content="Connect Gmail" Click="ConnectGmailClick" Margin="0,0,10,8"/>
+       <Button Content="Try the demo inbox" Click="DemoInboxClick" Margin="0,0,10,8"/>
+      </WrapPanel>
+      <StackPanel x:Name="MailBody" Visibility="Collapsed">
+       <Border x:Name="DemoBanner" Background="#33290F" CornerRadius="10" Padding="12,8" Margin="0,0,0,10">
+        <TextBlock TextWrapping="Wrap" Foreground="#FFD98A" FontWeight="SemiBold" Text="DEMO MODE: sample messages only. Nothing is read from or sent to a real email account."/>
+       </Border>
+       <DockPanel Margin="0,0,0,10">
+        <Button DockPanel.Dock="Right" Content="Overview" Click="MailOverviewClick" Margin="8,0,0,0" ToolTip="Summarize recent messages"/>
+        <Button DockPanel.Dock="Right" Content="Search" Click="MailSearchClick" Margin="8,0,0,0"/>
+        <TextBox x:Name="MailQuery" Style="{StaticResource Field}" AutomationProperties.Name="Search email" ToolTip="Gmail search, for example: from:priya budget"/>
+       </DockPanel>
+       <Border Background="#0E1F2A" CornerRadius="12" Padding="14" x:Name="OverviewBox" Visibility="Collapsed" Margin="0,0,0,10">
+        <TextBox x:Name="OverviewText" IsReadOnly="True" FontSize="14" MaxHeight="300"/>
+       </Border>
+       <TextBlock Style="{StaticResource Section}" Text="Messages" Margin="1,4,0,8"/>
+       <Border Background="#0E1F2A" CornerRadius="12" Padding="4">
+        <ListBox x:Name="MailList" BorderThickness="0" MaxHeight="230" SelectionChanged="MailSelected" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Messages"/>
+       </Border>
+       <StackPanel x:Name="MailRead" Visibility="Collapsed" Margin="0,12,0,0">
+        <Border Background="#0E1F2A" CornerRadius="12" Padding="14">
+         <StackPanel>
+          <TextBlock x:Name="ReadHeader" TextWrapping="Wrap" FontWeight="SemiBold"/>
+          <TextBox x:Name="ReadBody" IsReadOnly="True" FontSize="14" MaxHeight="220" Margin="0,8,0,0"/>
+         </StackPanel>
+        </Border>
+        <TextBlock Style="{StaticResource Note}" Text="What should the reply say? Optional, in any language."/>
+        <TextBox x:Name="ReplyInstruction" Style="{StaticResource Field}" AutomationProperties.Name="Reply instructions"/>
+        <WrapPanel Margin="0,8,0,0">
+         <ComboBox x:Name="ToneChoice" Width="130" Margin="0,0,8,8" SelectedIndex="0" AutomationProperties.Name="Tone">
+          <ComboBoxItem Content="Professional"/><ComboBoxItem Content="Friendly"/><ComboBoxItem Content="Brief"/><ComboBoxItem Content="Formal"/>
+         </ComboBox>
+         <ComboBox x:Name="DraftLangChoice" Width="150" Margin="0,0,8,8" SelectedIndex="0" AutomationProperties.Name="Reply language">
+          <ComboBoxItem Content="Same as message"/><ComboBoxItem Content="English"/><ComboBoxItem Content="हिन्दी (Hindi)"/><ComboBoxItem Content="ગુજરાતી (Gujarati)"/>
+         </ComboBox>
+         <Button Style="{StaticResource Primary}" Content="Draft reply" Click="DraftReplyClick" Margin="0,0,8,8"/>
+        </WrapPanel>
+       </StackPanel>
+       <StackPanel x:Name="DraftPanel" Visibility="Collapsed" Margin="0,12,0,0">
+        <TextBlock Style="{StaticResource Section}" Text="Draft — edit anything before sending" Margin="1,0,0,8"/>
+        <TextBlock Style="{StaticResource Note}" Text="To (separate several addresses with commas)" Margin="1,0,1,4"/>
+        <TextBox x:Name="DraftTo" Style="{StaticResource Field}" AutomationProperties.Name="To"/>
+        <TextBlock Style="{StaticResource Note}" Text="Subject" Margin="1,8,1,4"/>
+        <TextBox x:Name="DraftSubject" Style="{StaticResource Field}" AutomationProperties.Name="Subject"/>
+        <TextBlock Style="{StaticResource Note}" Text="Message" Margin="1,8,1,4"/>
+        <TextBox x:Name="DraftBody" Style="{StaticResource Field}" AcceptsReturn="True" MinHeight="150" MaxHeight="320" AutomationProperties.Name="Message"/>
+        <TextBlock x:Name="DraftSource" Style="{StaticResource Note}"/>
+        <WrapPanel HorizontalAlignment="Right">
+         <Button Content="Discard draft" Click="DiscardDraftClick" Margin="0,0,10,5"/>
+         <Button Style="{StaticResource Primary}" Content="Review before sending" Click="ReviewSendClick" Margin="0,0,0,5"/>
+        </WrapPanel>
+       </StackPanel>
+       <StackPanel x:Name="SendPanel" Visibility="Collapsed" Margin="0,12,0,0">
+        <TextBlock FontSize="23" FontWeight="SemiBold" Text="Send this email?"/>
+        <TextBlock x:Name="SendNote" Style="{StaticResource Note}"/>
+        <Border Background="#0E1F2A" CornerRadius="12" Padding="14">
+         <TextBox x:Name="SendPreview" IsReadOnly="True" FontSize="14" MaxHeight="320"/>
+        </Border>
+        <WrapPanel HorizontalAlignment="Right" Margin="0,12,0,0">
+         <Button Content="Back to edit" Click="BackToDraftClick" Margin="0,0,10,5"/>
+         <Button x:Name="SendButton" Style="{StaticResource Primary}" Content="Send with Windows Hello" Click="SendMailClick" Margin="0,0,0,5"/>
+        </WrapPanel>
+       </StackPanel>
+      </StackPanel>
+     </StackPanel>
+
+     <!-- MEETINGS -->
+     <StackPanel x:Name="MeetingPanel" Visibility="Collapsed">
+      <TextBlock FontSize="27" FontWeight="SemiBold" Text="Meetings"/>
+      <TextBlock x:Name="MeetingHint" Style="{StaticResource Note}"/>
+      <Border Background="#0E1F2A" CornerRadius="12" Padding="14">
+       <StackPanel>
+        <TextBlock TextWrapping="Wrap" LineHeight="21" Text="Record only with the consent of everyone present, and only where recording is allowed. Audio stays on this PC. Transcription sends the audio to OpenAI, and only if you allow OpenAI in Settings."/>
+        <CheckBox x:Name="Consent" Margin="0,12,0,12" Content="Everyone in this meeting knows it is being recorded and agrees."/>
+        <WrapPanel>
+         <Button x:Name="RecordButton" Style="{StaticResource Primary}" Content="Start recording" Click="RecordClick" Margin="0,0,10,6"/>
+         <Button Content="Import audio file…" Click="ImportAudioClick" Margin="0,0,10,6"/>
+         <Button Content="Paste a transcript" Click="PasteTranscriptClick" Margin="0,0,10,6"/>
+        </WrapPanel>
+       </StackPanel>
+      </Border>
+      <TextBlock x:Name="MeetingStatus" Style="{StaticResource Note}" FontWeight="SemiBold" Foreground="#EEF6F9" Margin="2,10,2,0" AutomationProperties.LiveSetting="Polite"/>
+      <StackPanel x:Name="MeetingReview" Visibility="Collapsed">
+       <TextBlock x:Name="TranscriptLabel" Style="{StaticResource Section}" Text="Transcript — edit to fix mistakes"/>
+       <TextBox x:Name="MeetingTranscript" Style="{StaticResource Field}" AcceptsReturn="True" MinHeight="120" MaxHeight="260" AutomationProperties.Name="Transcript"/>
+       <WrapPanel Margin="0,8,0,0">
+        <Button Style="{StaticResource Primary}" Content="Write minutes from transcript" Click="MinutesClick" Margin="0,0,10,6"/>
+       </WrapPanel>
+       <TextBlock Style="{StaticResource Section}" Text="Minutes of meeting and action items — editable"/>
+       <TextBox x:Name="MeetingMinutes" Style="{StaticResource Field}" AcceptsReturn="True" MinHeight="160" MaxHeight="380" FontFamily="Cascadia Mono, Consolas" FontSize="13" AutomationProperties.Name="Minutes"/>
+       <WrapPanel Margin="0,8,0,0">
+        <Button Content="Save" Click="SaveMeetingClick" Margin="0,0,10,6"/>
+        <Button Content="Export…" Click="ExportMeetingClick" Margin="0,0,10,6"/>
+        <Button Content="Email the minutes…" Click="EmailMinutesClick" Margin="0,0,10,6"/>
+        <Button Foreground="#FF9C94" Content="Delete meeting" Click="DeleteMeetingClick" Margin="0,0,10,6"/>
+       </WrapPanel>
+       <Border x:Name="DeleteConfirm" Background="#3B1D1E" CornerRadius="10" Padding="12" Visibility="Collapsed" Margin="0,6,0,0">
+        <DockPanel>
+         <Button DockPanel.Dock="Right" Foreground="#FF9C94" Content="Delete" Click="ConfirmDeleteMeetingClick" Margin="8,0,0,0"/>
+         <Button DockPanel.Dock="Right" Content="Cancel" Click="CancelDeleteClick"/>
+         <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="Delete this meeting's audio, transcript and minutes from this PC? This can't be undone."/>
+        </DockPanel>
+       </Border>
+      </StackPanel>
+      <TextBlock Style="{StaticResource Section}" Text="Saved meetings"/>
+      <Border Background="#0E1F2A" CornerRadius="12" Padding="4">
+       <ListBox x:Name="MeetingList" BorderThickness="0" MaxHeight="200" SelectionChanged="MeetingSelected" AutomationProperties.Name="Saved meetings"/>
+      </Border>
+     </StackPanel>
+
+     <!-- SETTINGS -->
+     <StackPanel x:Name="SettingsPanel" Visibility="Collapsed">
+      <TextBlock FontSize="27" FontWeight="SemiBold" Text="Settings"/>
+      <TextBlock Style="{StaticResource Section}" Text="Language and voice"/>
+      <TextBlock Style="{StaticResource Note}" Text="Reply language. Auto replies in the language you speak or type. You can also say “reply in Hindi”, “ગુજરાતીમાં બોલો” and so on."/>
+      <ComboBox x:Name="LangChoice" Width="240" HorizontalAlignment="Left" SelectionChanged="LangChoiceChanged" AutomationProperties.Name="Reply language">
+       <ComboBoxItem Content="Auto-detect" Tag="auto"/><ComboBoxItem Content="English" Tag="en"/><ComboBoxItem Content="हिन्दी (Hindi)" Tag="hi"/><ComboBoxItem Content="ગુજરાતી (Gujarati)" Tag="gu"/>
+      </ComboBox>
+      <CheckBox x:Name="SpeakChoice" Margin="0,12,0,6" Content="Speak replies aloud" Click="SpeakChoiceClick"/>
+      <TextBlock Style="{StaticResource Note}" Text="Preferred voice (used when it matches the reply language)"/>
+      <ComboBox x:Name="VoiceChoice" Width="320" HorizontalAlignment="Left" SelectionChanged="VoiceChoiceChanged" AutomationProperties.Name="Voice"/>
+      <TextBlock x:Name="VoiceNote" Style="{StaticResource Note}"/>
+      <Button Content="Test voice" HorizontalAlignment="Left" Click="TestVoiceClick"/>
+      <TextBlock Style="{StaticResource Section}" Text="OpenAI"/>
+      <TextBlock x:Name="AiState" Style="{StaticResource Note}"/>
+      <CheckBox x:Name="AllowAi" Click="AllowAiClick" Margin="0,4,0,8">
+       <TextBlock TextWrapping="Wrap" Text="Let Yug send my chat messages, the emails I ask it to summarize or answer, and meeting audio to OpenAI. Used for answers, summaries, drafts, minutes and Hindi or Gujarati speech."/>
+      </CheckBox>
+      <CheckBox x:Name="AllowVoice" Click="AllowVoiceClick" Margin="0,0,0,8">
+       <TextBlock TextWrapping="Wrap" Text="Allow OpenAI's more natural voice. Choose it above to use it; Yug's own voices are free and offline. Sends the reply text to OpenAI."/>
+      </CheckBox>
+      <Button x:Name="Api" HorizontalAlignment="Left" Content="API key…" Click="SettingsKeyClick"/>
+      <TextBlock Style="{StaticResource Section}" Text="Connected services"/>
+      <Border Background="#0E1F2A" CornerRadius="12" Padding="14">
+       <StackPanel>
+        <DockPanel>
+         <Button x:Name="GmailButton" DockPanel.Dock="Right" Content="Connect Gmail" Click="GmailButtonClick"/>
+         <TextBlock x:Name="GmailState" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </DockPanel>
+        <TextBlock Style="{StaticResource Note}" Text="Gmail permissions: read messages and send emails you confirm. Yug can't delete, archive or change your mail. Disconnecting revokes Yug's access at Google and deletes the token from this PC."/>
+        <DockPanel Margin="0,8,0,0">
+         <Button x:Name="VoiceButton" DockPanel.Dock="Right" Content="Voice" Click="SettingsVoiceClick"/>
+         <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="“Hey Yug” wake word and voice ID (free, on this PC)"/>
+        </DockPanel>
+        <DockPanel Margin="0,8,0,0">
+         <Button x:Name="PhoneButton" DockPanel.Dock="Right" Content="Phone &amp; devices" Click="SettingsPhoneClick"/>
+         <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="Use Yug from iPhone, Android, Mac or Windows over your private Tailscale network"/>
+        </DockPanel>
+       </StackPanel>
+      </Border>
+      <TextBlock Style="{StaticResource Section}" Text="Your data"/>
+      <TextBlock x:Name="DataState" Style="{StaticResource Note}"/>
+      <WrapPanel>
+       <Button Foreground="#FF9C94" Content="Delete all meetings" Click="DeleteAllMeetingsClick" Margin="0,0,10,6"/>
+       <Button Content="Reset preferences" Click="ResetPrefsClick" Margin="0,0,10,6"/>
+      </WrapPanel>
+      <Border x:Name="DataConfirm" Background="#3B1D1E" CornerRadius="10" Padding="12" Visibility="Collapsed" Margin="0,6,0,0">
+       <DockPanel>
+        <Button DockPanel.Dock="Right" Foreground="#FF9C94" Content="Delete all" Click="ConfirmDeleteAllClick" Margin="8,0,0,0"/>
+        <Button DockPanel.Dock="Right" Content="Cancel" Click="CancelDeleteClick"/>
+        <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="Delete every recording, transcript and set of minutes from this PC? This can't be undone."/>
+       </DockPanel>
+      </Border>
+     </StackPanel>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+  <TextBlock x:Name="Foot" Grid.Row="4" Foreground="{StaticResource Muted}" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" Margin="18,8,18,18"/>
+ </Grid>
+</Window>

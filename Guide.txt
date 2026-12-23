@@ -1,0 +1,321 @@
+YUG 1.2   /   WINDOWS 11 x64
+
+Update an existing copy of Yug
+1. Close every Yug window on your PC. Keep the installed folder.
+2. Open Yug-1.1-Setup.exe and choose Verify and update. Verify with Windows
+   Hello. The installer replaces the program and refreshes the shortcut.
+   Your saved key, paired devices and notes stay in place.
+3. Open Yug from your desktop. If you use Yug from your phone, select Settings > Phone & devices >
+   Enable with Windows Hello, then reload your existing Safari bookmark.
+   Keep the same Tailscale account and paired Safari browser.
+
+If you used the older app with a different name, Yug installs separately.
+Enter the key again in Yug if you want to use OpenAI.
+
+First run
+1. Use your own Windows account. Under Settings > Accounts > Sign-in options,
+   set up Windows Hello with a private PIN, fingerprint or face.
+2. Double-click Yug-1.1-Setup.exe as a normal user. Choose Verify and install.
+   You should see Windows Hello. No administrator permission is needed.
+   This is an unsigned custom build. If Windows or your organization blocks
+   the file, leave security controls enabled. The source is available for review.
+3. Close setup and open Yug on your desktop. Unlock with Hello.
+4. Type "Open Calculator" or select Speak and say it. Check the transcript.
+   Click Review request. Try Cancel first. Calculator should stay closed.
+   Review again, select Approve once and verify with Windows Hello.
+5. Click Lock when done. Yug also locks after about two minutes without
+   typing or clicking in the app, on session changes and when the PC sleeps.
+   Locking doesn't reverse a completed action or recall a sent request.
+
+Use Yug from your phone or another computer
+
+Works on iPhone, Android, Mac and Windows, in the browser, also away from home.
+Yug itself runs on this Windows PC, which must be awake, online and signed in
+with Yug open. The other device needs a current browser (Safari, Chrome or
+Edge), passkeys and a screen lock. You can pair up to 8 devices. No public
+website, router change or port forwarding is needed.
+
+Set up once
+1. Install Tailscale from https://tailscale.com/download on the PC and from
+   the App Store, Google Play or the same site on each device. Sign in
+   everywhere with the same private account, protected with multi-factor
+   authentication. Allow the VPN when asked and connect every device.
+2. In https://login.tailscale.com/admin/dns enable MagicDNS and HTTPS
+   Certificates. The PC's Tailscale DNS name appears in public certificate
+   transparency logs. Use a non-sensitive PC name. The page is private.
+   Use Tailscale Serve only. Leave public Funnel off.
+3. In Yug on the PC open Settings > Phone & devices, read the access notice,
+   then Enable with Windows Hello. A QR code, the address and a short code
+   appear for five minutes. Keep them to yourself. A code pairs one device.
+4. iPhone: scan the QR code with the camera and open it in Safari. Tap Share >
+   Add to Home Screen, open Yug from the Home Screen and type the code there.
+   Android: scan the code, pair in Chrome, then choose Install app or Add to
+   Home screen from the Chrome menu. Mac or Windows: open the address in your
+   browser and type the code. Approve with Face ID, Touch ID, fingerprint,
+   Windows Hello or your screen lock.
+   In the Yug app tap Turn on under Turn on notifications and allow them.
+5. For the next device choose Add another device on the PC.
+6. Try Check PC status > Review request on the device. Cancel first. Review
+   again, tap Approve once and use your passkey. Each review expires after
+   90 seconds. Use the keyboard microphone to dictate. Only text goes to Yug.
+
+What works away from the PC
+  Type or dictate one command, in English, Hindi or Gujarati, for example:
+    Check my email
+    Reply to Rahul saying 4 pm works
+    Remind me tomorrow at 10 am to send the report
+    Brief me
+    Create folder Projects and then take a note call Amit
+  Yug shows exactly what it will do and asks for one approval. An email reply
+  is drafted first. Sending it is a separate approval of the exact text.
+  With OpenAI allowed in Settings on the PC, other questions are answered at
+  once and may suggest a next step for you to approve.
+  PowerShell, looking up other installed apps, key changes, recording a
+  meeting and "Hey Yug" work only at the PC. Apps open on the PC's screen.
+
+Reminders
+  Say or type "Remind me at 5 pm to call Amit" on the PC or the phone. Yug
+  says it aloud on the PC 10 minutes before, 5 minutes before and at the time,
+  even while Yug itself is locked. If Windows is locked it only says that you
+  have a reminder. Phones with notifications on get all three alerts and read
+  them aloud if the Yug app is open. While you have reminders, Yug keeps
+  running next to the clock and starts with Windows. "Show my reminders" and
+  "Delete my reminders" manage them.
+
+Notifications
+  Yug notifies the phone about reminders, new Gmail messages that look
+  urgent, have a deadline or ask you something (checked every 3 minutes),
+  finished meeting minutes, and work that finished or needs your approval
+  after you closed the app. They need phone access to be on. They travel
+  through Apple's, Google's, Microsoft's or Mozilla's free push service,
+  encrypted for your device. The text can show on your lock screen. Change
+  that in your phone's notification settings.
+
+  Phone access stays on when Windows or Yug locks. Closing Yug, signing out,
+  sleep or a restart stops it. To reconnect, open Yug and choose Phone &
+  devices > Enable with Windows Hello. Paired devices keep working.
+
+Manage access
+  Phone & devices > Stop access pauses every device. Forget all devices, shown
+  while access is stopped, removes every pairing. If you lose a device,
+  remove it from the Tailscale admin console immediately, choose Forget all
+  devices and pair the others again, and secure its Apple or Google account.
+  You can delete the old passkeys in that device's password app. Stopping
+  access cannot undo a request already started.
+
+  Yug checks the Tailscale login, an encrypted pairing record on your PC,
+  a secure browser cookie and that device's passkey. A passkey can sync
+  through iCloud or Google. Anyone able to use a paired browser and verify
+  with its passkey may approve requests. Keep your passcodes private. If the
+  cookie expires (up to 180 days) or browser data is cleared, pair again.
+
+Connection help
+  If the page fails to open, verify both devices are connected, MagicDNS
+  and HTTPS are enabled, and Tailscale allows TCP 8443 to your PC inside your
+  private network. Wait for the first certificate to be issued and retry.
+  Use one Yug window. Re-enable after a connection loss. Yug uses the
+  standard Tailscale install under Program Files. Devices must use the same
+  user login. Tagged devices do not send identity headers. Never disable
+  Windows security features or expose this service publicly.
+  Tailscale documentation at https://tailscale.com/kb/1312/serve
+
+The new layout
+  Pick My PC or OpenAI at the top. To type your own request, tap the large
+  white field. Or select a shortcut to fill in the field, edit it and choose
+  Review request. Show all reveals more shortcuts. On your phone, tap the info
+  button next to Yug for help. Desktop also has a PowerShell tab.
+
+Things to try
+  Open Downloads              Open Bluetooth         Open Settings
+  Open Notepad                Open Chrome            Open Microsoft Word
+  Find file invoice           Check PC status        Open wikipedia.org
+  Create folder Trips         Take a note buy milk   Search the web for trains
+  Open notes                  Lock my PC
+
+My PC also understands these in Hindi, Gujarati and Hinglish, for example
+"कैलकुलेटर खोलो", "ડાઉનલોડ ફોલ્ડર ખોલો" or "notepad kholo".
+Review with Ctrl+Enter or the review button.
+Speaking fills the text box for you. Voice cannot approve actions. Speak listens
+once, up to 25 seconds, using an installed Windows desktop speech recognizer.
+If unavailable, check Settings > Privacy & security > Microphone and your
+installed speech language. Windows voice typing (Win+H) in the request field
+is another option. Windows may send that audio to Microsoft.
+
+File search checks names in Desktop, Downloads, Documents and Pictures.
+It skips hidden, linked and inaccessible items and has limits on depth, time
+and number of results. Folder creation uses Documents. Notes are plain text
+in Documents\Yug Notes. These locations and the desktop may sync to OneDrive.
+"Open app NAME" can look up a registered executable by name, such as firefox.
+Review its path before approving launch. Some apps don't register an App Path.
+Web searches use Google. Your browser and apps use their own accounts and
+privacy settings. Yug cannot control what another program does after launch.
+
+Voice control (optional)
+  Say it in one go: "Yug, can you check my email?", "युग, आप मेरा ईमेल चेक कर
+  सकते हैं?" or "યુગ, તું મારો ઈમેલ ચેક કરી શકે છે?". Or say "Hey Yug"; Yug
+  opens, says "Yes?" and listens for one request.
+  Yug opens over the whole screen and blurs what is behind it. The ring turns
+  blue while it listens and amber while it speaks. Click the ring to speak
+  again, press Esc to close it, or choose Open full window. It closes by
+  itself when idle.
+  It asks aloud before doing anything, for example "Can I open Calculator?".
+  Answer "do it", "go ahead", "yes" or "karo" to approve, or "cancel",
+  "no" or "mat karo" to stop. Typed requests are asked aloud the same way,
+  and clicking Approve once with Windows Hello still works. PowerShell and
+  key changes always need Windows Hello.
+
+  Set up once
+  1. In the installed Yug select Voice, then Set up with Windows Hello.
+  2. Read the text on screen aloud in a quiet room until it reaches 100%.
+  No account, key, payment or internet is needed.
+  Yug keeps learning from sentences that clearly match your recording, so it
+  gets used to how you sound. It never drifts far from the recording. If it
+  often misses you, or you change microphone, record your voice again.
+
+  The Windows speech recognizer listens for "Yug". Free models in the voice
+  folder check that it is you and turn Hindi, Gujarati and English speech
+  into text, all on this PC. Audio is never sent anywhere. Short phrases,
+  names and Gujarati are misheard more often than with a paid service. Check
+  what Yug understood before you approve. Longer sentences work better.
+  If Yug often misses you, enroll again and read all three languages.
+  Voice control starts with Windows
+  and waits next to the clock; closing the window keeps it listening. Use
+  the icon's menu to pause listening or quit. It stops listening while
+  Windows is locked. Your voice unlocks Yug, so anyone who can imitate or
+  replay your voice near the PC can approve the simple actions. To turn it
+  off, select Voice > Turn off voice; this deletes the voice profile
+  and removes the start-with-Windows entry.
+
+Calls
+  Save people once: "Save contact Amit 98765 43210". Then say "Yug, call
+  Amit". The PC sends it to your paired phone: open the notification and tap
+  Call. In the phone app, type or dictate "Call Amit" and the phone's call
+  screen opens. iPhone and Android both ask you to confirm; a web app cannot
+  dial by itself.
+
+Phone link without Tailscale (Vercel)
+  Run Relay\Setup.ps1 once. It uses your own free Vercel account and a free
+  Upstash Redis database, and gives Yug a fixed https address. The PC asks
+  that address for new requests every second while the phone is in use and
+  every 10 seconds otherwise, so the first request can take a little longer.
+  Requests, replies and the pairing cookie pass through Vercel and Upstash,
+  which could read them. Your PC still checks every pairing code and passkey.
+  To move to AWS or a VPS later, run "node server.js" in the Relay folder
+  behind HTTPS with the same YUG_KEY, then Setup.ps1 -Address ... -Key ...
+  and pair your phones again.
+
+Languages
+  Yug answers in English, Hindi or Gujarati. Settings > Language sets
+  Automatic (follow the language you write or speak) or a fixed language.
+  You can also say or type "Hindi mein baat karo", "ગુજરાતીમાં વાત કરો"
+  or "speak English". Mixed sentences such as "mail check karo" work.
+  Buttons and menus stay in English; replies and spoken lines change.
+  - Speaking in Hindi or Gujarati needs OpenAI (permission box in Settings),
+    because Windows only recognizes English speech on this PC. Without
+    OpenAI, Speak and "Hey Yug" listen in English only.
+  - Spoken Hindi replies need a Hindi voice: Windows Settings > Time &
+    language > Language & region > Add Hindi with Text-to-speech, then
+    choose it in Settings > Voice. Windows has no Gujarati voice. Tick
+    "Use OpenAI's voice..." in Settings for spoken Gujarati, or read the text.
+  - Press Esc or Stop to interrupt Yug while it speaks or listens.
+
+Email (Gmail)
+  Without setup, choose Email > Try the demo inbox. The demo messages are
+  samples marked "(sample)", and Simulate sending sends nothing.
+  To connect your real Gmail (about 10 minutes, free):
+  1. Open https://console.cloud.google.com and create a project.
+  2. APIs & Services > Library: enable Gmail API.
+  3. OAuth consent screen: choose External, fill in the app name and your
+     address, leave it in Testing and add your own Gmail as a test user.
+  4. Credentials > Create credentials > OAuth client ID > Desktop app.
+     Copy the client ID and client secret.
+  5. In a terminal, run (with your values):
+       setx YUG_GOOGLE_CLIENT_ID "your-client-id"
+       setx YUG_GOOGLE_CLIENT_SECRET "your-client-secret"
+     Quit Yug from the tray icon and open it again. See config.example.env.
+  6. Email > Connect Gmail. Your browser opens Google's own sign-in page.
+     Yug never sees your password. Approve, then return to Yug.
+  Yug asks only for "read" and "send" access. It cannot delete, archive or
+  change labels. The refresh token is encrypted with DPAPI on this PC.
+  Ask "what's important in my mail?", "mail from Ravi" or "reply to the
+  invoice mail in Hindi". Every draft opens for editing first. Before
+  sending you see the recipients, subject and full text, then confirm with
+  Windows Hello. Changing the draft during confirmation cancels the send.
+  Yug reports "Sent" only after Gmail confirms it. Overviews mark each
+  point as Fact (stated in the mail), Inference or Suggestion.
+  Disconnect: Settings > Email > Disconnect. This revokes Google access and
+  deletes the token. You can also check myaccount.google.com/permissions.
+  In Testing mode Google may ask you to reconnect after 7 days.
+
+Meetings
+  Meetings > tick the consent box, then Start recording. Tell everyone
+  that you are recording and get their agreement; laws differ by place.
+  A red banner and timer stay visible while recording, also when Yug is
+  locked. Stop saves audio.wav in a dated folder under
+  %LOCALAPPDATA%\YugPersonal\meetings.
+  With OpenAI allowed, Yug transcribes the audio (in 10-minute parts),
+  detects the language and writes minutes: summary, decisions and action
+  items with task, owner, due date and context. An owner or date that is
+  not said in the transcript shows as "Unknown". Items whose evidence is
+  not in the transcript are marked "not found in transcript — check".
+  Speakers are not identified. Without OpenAI you can paste or import a
+  transcript and get simpler rule-based minutes.
+  Edit the minutes, then Save, Export, or Email minutes (always through the
+  review and send step). Delete removes that meeting's audio, transcript
+  and minutes after you confirm.
+
+Optional OpenAI
+  Choose Settings > API key, paste a key from
+  https://platform.openai.com/api-keys into Yug, review storage and verify,
+  or set OPENAI_API_KEY. Then tick the OpenAI permission box in Settings
+  ("Let Yug send my chat messages..."). Keep the
+  key out of chat and out of the request field. API usage has separate
+  billing from ChatGPT. Models: gpt-4.1-mini (chat, summaries, drafts,
+  minutes), gpt-4o-transcribe (speech) and gpt-4o-mini-tts (online voice);
+  see config.example.env to change them. Requests use store=false.
+  Provider data retention rules still apply.
+  What is sent: your chat message and the last 10 lines of the current
+  conversation; mail text you ask to summarize or answer; meeting audio
+  or transcripts you process; spoken requests when you use Speak or
+  call Yug, including sentences that only sound like a call (see Voice). The PowerShell tab and the old OpenAI review still send only
+  the exact message you review. The conversation is cleared on Lock.
+  Any supported AI action suggestion requires a new review and verification.
+  Treat responses as untrusted. AI cannot submit a PowerShell command.
+  To delete the local encrypted key, select API key > Remove key and approve.
+  To revoke the key, use the OpenAI dashboard.
+
+Advanced use
+  PowerShell accepts one command you type. Try Get-Date. Execution uses
+  Windows PowerShell as your current account in your home directory. It has
+  no sandbox. A single command can perform many operations including deleting
+  files or sending data. Never approve a command you do not fully understand.
+  Review the whole line. Yug waits up to 60 seconds and limits displayed
+  output. Detached programs and changes can persist. Voice is off in this mode.
+  Yug does not grant itself administrator rights or bypass Windows policies.
+
+Privacy and limits
+  Yug binds its installation to your Windows account ID and checks Windows
+  Hello at install, unlock and desktop approval. A person who knows your PIN or has
+  another Hello method enrolled on your account can pass these checks too.
+  It does not protect against administrators, malware, or someone controlling
+  your account. The API key is encrypted with Windows DPAPI for your account.
+  Other software running as you may decrypt it. Chat is not saved. Saved
+  data: preferences (prefs.json), Gmail token (gmail.bin) and meetings,
+  all in %LOCALAPPDATA%\YugPersonal. In Settings: Delete all meetings,
+  Disconnect Gmail and Reset preferences remove each of these.
+  The microphone is only always on if you turn on Voice control.
+  Optional phone mode starts a local listener and a private Tailscale Serve
+  session.
+
+Removal
+  Close Yug. Delete just the Yug desktop shortcut and the
+  %LOCALAPPDATA%\YugPersonal folder. That removes the app, owner record,
+  local key and saved pairing. Keep or delete your notes separately. Delete the installer
+  if you no longer need it. Re-running the same build can restore a shortcut.
+
+Verification
+  The program has no publisher signature. Get-FileHash .\Yug.exe shows its
+  SHA-256 if you want to compare copies. Automated checks exercise request
+  and approval logic, languages, mail and meeting logic against simulated
+  Gmail and OpenAI services. Real Gmail, OpenAI and recording were not
+  tested end to end. Run the checks in README.md on your own PC.
